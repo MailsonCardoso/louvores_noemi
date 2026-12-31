@@ -17,17 +17,17 @@
           "videoId": "9fw5d071wjg"
         },
         {
-          "id": "968470bb-e701-4bf2-8966-e58d3bc4e331",
-          "titulo": "João viu",
-          "url": "https://youtu.be/ik111c-d9x4?si=-9gpf0UgH2QGdHvX",
-          "videoId": "ik111c-d9x4"
-        },
-        {
           "id": "d2b0df22-ef23-46a1-842b-7cfbb598579d",
           "titulo": "Com Muito Louvor",
           "url": "https://drive.google.com/file/d/1ngs6sB0DBzv3gSXJusSr2p4cLRrtrd2d/view?usp=sharing",
           "videoId": null,
           "driveId": "1ngs6sB0DBzv3gSXJusSr2p4cLRrtrd2d"
+        },
+        {
+          "id": "968470bb-e701-4bf2-8966-e58d3bc4e331",
+          "titulo": "João viu",
+          "url": "https://youtu.be/ik111c-d9x4?si=-9gpf0UgH2QGdHvX",
+          "videoId": "ik111c-d9x4"
         },
         {
           "id": "2c88ee00-2fe0-49f7-88fa-abd2551efe3f",
