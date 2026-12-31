@@ -302,30 +302,28 @@ button:disabled{opacity:.35;cursor:not-allowed}
 /* Modal de vídeo (Google Drive /preview) */
 .video-frame{
   width:100%;
-  aspect-ratio:16/9;
+  height:52dvh;
+  min-height:280px;
+  max-height:480px;
   border:0;
-  border-radius:14px;
+  border-radius:0;
   background:#000;
   display:block;
 }
-.sheet.is-maximized{
-  width:100vw;
-  max-width:none;
-  height:100dvh;
-  border-radius:0;
-  display:flex;
-  flex-direction:column;
-  padding:calc(12px + var(--safe-top)) 12px calc(16px + var(--safe-bottom));
+.sheet.is-video-sheet{
+  width:100%;
+  max-width:680px;
+  padding:12px 0 calc(16px + var(--safe-bottom));
+  border-radius:20px 20px 0 0;
 }
-.sheet.is-maximized .sheet-handle{display:none}
-.sheet.is-maximized .video-frame{
-  flex:1;
-  aspect-ratio:auto;
-  min-height:0;
+.sheet.is-video-sheet .sheet-head{
+  padding:0 16px;
 }
-.sheet-backdrop.has-maximized{
+.sheet.is-video-sheet .sheet-actions{
+  padding:0 16px;
+}
+.sheet-backdrop.has-video-sheet{
   padding:0;
-  align-items:stretch;
 }
 .empty-state .ico{font-size:38px;margin-bottom:8px;opacity:.75}
 .empty-state strong{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
@@ -477,24 +475,17 @@ function openDrivePlayer(song, driveId, folder, index) {
   openSheet(song.titulo || `Louvor ${index + 1}`, `
     <iframe class="video-frame" id="driveIframe" src="${previewUrl}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
     <div class="sheet-actions">
-      <button type="button" class="sheet-btn" id="driveMaxBtn">⤢ Maximizar vídeo</button>
       <button type="button" class="sheet-btn primary" id="driveNextBtn" ${index + 1 < folder.musicas.length ? "" : "disabled"}>⏭ Próximo louvor</button>
-      <button type="button" class="sheet-btn" id="driveOpenExtBtn">Abrir no navegador</button>
     </div>
   `);
   const sheet = document.querySelector(".sheet");
   const backdrop = $("sheetBackdrop");
-  const maxBtn = $("driveMaxBtn");
-  maxBtn.onclick = () => {
-    const isMax = sheet.classList.toggle("is-maximized");
-    backdrop.classList.toggle("has-maximized", isMax);
-    maxBtn.textContent = isMax ? "⤡ Restaurar tamanho" : "⤢ Maximizar vídeo";
-  };
+  sheet.classList.add("is-video-sheet");
+  backdrop.classList.add("has-video-sheet");
   $("driveNextBtn").onclick = () => {
     closeSheet();
     nextSong();
   };
-  $("driveOpenExtBtn").onclick = () => openUrlInBrave(song.url);
 }
 
 function openUrlInBrave(targetUrl) {
