@@ -5,16 +5,16 @@
       "nome": "Culto de Domingo",
       "musicas": [
         {
-          "id": "34d154fe-f9bf-4e0a-92dd-818c2beabb31",
-          "titulo": "Boa parte",
-          "url": "https://youtu.be/9fw5d071wjg?si=TFJHX_NGTaEs9o7T",
-          "videoId": "9fw5d071wjg"
-        },
-        {
           "id": "d3468800-b0b7-4705-bb6a-e23168515c2a",
           "titulo": "Com muito louvor",
           "url": "https://youtu.be/N8rOGaKfFk0?si=fZCmBZ_KU-61FS60",
           "videoId": "N8rOGaKfFk0"
+        },
+        {
+          "id": "34d154fe-f9bf-4e0a-92dd-818c2beabb31",
+          "titulo": "Boa parte",
+          "url": "https://youtu.be/9fw5d071wjg?si=TFJHX_NGTaEs9o7T",
+          "videoId": "9fw5d071wjg"
         },
         {
           "id": "5c95d07a-c484-4fed-8b4a-3a7d7be08f08",
