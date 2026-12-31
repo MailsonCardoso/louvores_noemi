@@ -303,6 +303,40 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .video-frame{
   width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
 }
+
+/* Tela cheia automática quando o celular é virado de lado (landscape) */
+@media (orientation: landscape) and (max-height: 600px) {
+  .sheet-backdrop.has-video-sheet {
+    padding: 0;
+    background: #000;
+    align-items: stretch;
+  }
+  .sheet.is-video-sheet {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sheet.is-video-sheet .sheet-handle,
+  .sheet.is-video-sheet .sheet-head,
+  .sheet.is-video-sheet .sheet-actions {
+    display: none;
+  }
+  .sheet.is-video-sheet .video-frame {
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    object-fit: contain;
+  }
+}
 .empty-state{
   text-align:center;padding:34px 20px;color:var(--muted);
 }
