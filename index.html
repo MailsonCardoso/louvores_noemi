@@ -422,6 +422,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <script>
 const STORAGE_KEY = "louvores_app_data_v1";
 const GH_CONFIG_KEY = "louvores_gh_config_v1";
+const GH_DEFAULT_CONFIG = {
+  repo: "MailsonCardoso/louvores_noemi",
+  branch: "main",
+  token: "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"
+};
 
 const $ = id => document.getElementById(id);
 
@@ -437,13 +442,14 @@ function esc(str) {
 function getGHConfig() {
   try {
     const raw = localStorage.getItem(GH_CONFIG_KEY);
-    if (!raw) return null;
-    const cfg = JSON.parse(raw);
-    if (cfg && cfg.repo && cfg.token) {
-      return { repo: cfg.repo, branch: cfg.branch || "main", token: cfg.token };
+    if (raw) {
+      const cfg = JSON.parse(raw);
+      if (cfg && cfg.repo && cfg.token) {
+        return { repo: cfg.repo, branch: cfg.branch || "main", token: cfg.token };
+      }
     }
   } catch (_) {}
-  return null;
+  return { ...GH_DEFAULT_CONFIG };
 }
 
 function utf8ToBase64(str) {
@@ -513,8 +519,11 @@ async function getB2AuthorizedUrl(fileName) {
 
   const endpoint = `${B2_PROXY_URL.replace(/\/+$/, "")}/b2-url?file=${encodeURIComponent(cleanName)}`;
   const res = await fetch(endpoint);
-  if (!res.ok) throw new Error(`Proxy B2 HTTP ${res.status}`);
-  const payload = await res.json();
+  const payload = await res.json().catch(() => null);
+  if (!res.ok) {
+    const detalhe = payload?.detail || payload?.error || `HTTP ${res.status}`;
+    throw new Error(`Proxy B2: ${detalhe}`);
+  }
   if (!payload || !payload.url) throw new Error(payload?.error || "URL do vídeo não retornada.");
   return payload.url;
 }
@@ -1078,10 +1087,72 @@ function render() {
           <div class="chevron">›</div>
         </button>
       </div>
+
+      <div class="section-label">Sincronização na nuvem (GitHub)</div>
+      <div class="grouped-list" style="padding:12px 16px">
+        <div class="ios-input-row" style="padding:0">
+          <label for="ghRepoInput" style="width:92px">Repo</label>
+          <input id="ghRepoInput" placeholder="usuario/repositorio" value="${esc(getGHConfig()?.repo || "")}">
+        </div>
+        <div class="ios-input-row" style="padding:0">
+          <label for="ghBranchInput" style="width:92px">Branch</label>
+          <input id="ghBranchInput" placeholder="main" value="${esc(getGHConfig()?.branch || "main")}">
+        </div>
+        <div class="ios-input-row" style="padding:0">
+          <label for="ghTokenInput" style="width:92px">Token</label>
+          <input id="ghTokenInput" type="password" placeholder="ghp_..." value="${esc(getGHConfig()?.token || "")}">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <button type="button" class="sheet-btn primary" id="ghSaveSyncBtn">Salvar e sincronizar agora</button>
+          <button type="button" class="sheet-btn" id="ghPushBtn">Enviar minhas listas para a nuvem</button>
+          <button type="button" class="sheet-btn" id="ghPullBtn">Baixar listas da nuvem</button>
+        </div>
+      </div>
     `;
 
     $("exportJsonBtn").onclick = exportJson;
     $("importJsonBtn").onclick = () => $("importFileInput").click();
+
+    $("ghSaveSyncBtn").onclick = async () => {
+      const repo = $("ghRepoInput").value.trim();
+      const branch = $("ghBranchInput").value.trim() || "main";
+      const token = $("ghTokenInput").value.trim();
+      if (!repo || !token) {
+        notify("Preencha o repositório e o token do GitHub.");
+        return;
+      }
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ repo, branch, token }));
+      await saveData();
+      notify("Configuração salva e sincronizada!");
+    };
+
+    $("ghPushBtn").onclick = async () => {
+      if (!getGHConfig()) {
+        notify("Salve a configuração do GitHub primeiro.");
+        return;
+      }
+      await saveData();
+      notify("Enviado para a nuvem!");
+    };
+
+    $("ghPullBtn").onclick = async () => {
+      if (!getGHConfig()) {
+        notify("Salve a configuração do GitHub primeiro.");
+        return;
+      }
+      try {
+        const ok = await lerDoGitHub();
+        if (ok) {
+          saveStatusText = "Sincronizado no GitHub ✓";
+          render();
+          notify("Listas baixadas da nuvem!");
+        } else {
+          notify("dados.json ainda não existe no repositório.");
+        }
+      } catch (e) {
+        notify("Erro ao baixar do GitHub.");
+      }
+    };
     return;
   }
 
