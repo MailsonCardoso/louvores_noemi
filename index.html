@@ -753,12 +753,53 @@ function moveSong(folder, index, delta) {
   render();
 }
 
+function promptEditSong(folder, index) {
+  const song = folder.musicas[index];
+  if (!song) return;
+  openSheet("Editar louvor", `
+    <div class="ios-group">
+      <div class="ios-input-row">
+        <label for="editSongTitleInput">Título</label>
+        <input id="editSongTitleInput" value="${esc(song.titulo || "")}" placeholder="Ex.: Te Agradeço">
+      </div>
+      <div class="ios-input-row">
+        <label for="editSongUrlInput">Link</label>
+        <input id="editSongUrlInput" type="url" value="${esc(song.url || "")}" placeholder="https://youtube.com/watch?v=...">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="editSongSaveBtn">Salvar alterações</button>
+    </div>
+  `);
+  setTimeout(() => $("editSongTitleInput")?.focus(), 40);
+  $("editSongSaveBtn").onclick = () => {
+    const url = $("editSongUrlInput").value.trim();
+    const videoId = getVideoId(url);
+    if (!videoId) {
+      notify("Informe um link válido do YouTube.");
+      return;
+    }
+    const titulo = $("editSongTitleInput").value.trim() || `Louvor ${index + 1}`;
+    song.titulo = titulo;
+    song.url = url;
+    song.videoId = videoId;
+    if (playingFolderId === folder.id && currentIndex === index) {
+      $("nowTitle").textContent = titulo;
+    }
+    closeSheet();
+    saveData();
+    render();
+    notify("Louvor atualizado!");
+  };
+}
+
 function openSongMenu(folder, index) {
   const song = folder.musicas[index];
   if (!song) return;
   openSheet(song.titulo || `Louvor ${index + 1}`, `
     <div class="sheet-actions">
       <button type="button" class="sheet-btn primary" id="songMenuPlayBtn">▶ Tocar no Brave</button>
+      <button type="button" class="sheet-btn" id="songMenuEditBtn">✎ Editar nome ou link</button>
       <button type="button" class="sheet-btn" id="songMenuUpBtn" ${index === 0 ? "disabled" : ""}>↑ Mover para cima</button>
       <button type="button" class="sheet-btn" id="songMenuDownBtn" ${index === folder.musicas.length - 1 ? "disabled" : ""}>↓ Mover para baixo</button>
       <button type="button" class="sheet-btn danger" id="songMenuDelBtn">Excluir louvor</button>
@@ -767,6 +808,9 @@ function openSongMenu(folder, index) {
   $("songMenuPlayBtn").onclick = () => {
     closeSheet();
     playAt(folder.id, index);
+  };
+  $("songMenuEditBtn").onclick = () => {
+    promptEditSong(folder, index);
   };
   $("songMenuUpBtn").onclick = () => {
     closeSheet();
