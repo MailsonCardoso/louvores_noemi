@@ -1,17 +1,3 @@
 {
-  "pastas": [
-    {
-      "id": "c4ce58f6-3ae0-414c-8afd-90902eee39b1",
-      "nome": "Teste",
-      "musicas": [
-        {
-          "id": "2e905b89-8dd0-4e7d-9d5e-1d82a71a43a5",
-          "titulo": "Teste",
-          "url": "YTSave.to_YouTube_Media_N8rOGaKfFk0_Cassiane-e-Bruna-Karla-Com-Muito-Louvor-PLAYBACK-COM-LETRA_003_480p.mp4",
-          "videoId": null,
-          "driveId": null
-        }
-      ]
-    }
-  ]
+  "pastas": []
 }
