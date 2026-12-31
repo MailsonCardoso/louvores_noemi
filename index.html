@@ -299,6 +299,16 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .sheet-btn.danger{color:var(--danger)}
 .sheet-btn:active{opacity:.82}
 
+/* Modal de vídeo (Google Drive /preview) */
+.video-frame{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:14px;
+  background:#000;
+  display:block;
+}
+
 .empty-state{
   padding:36px 20px;text-align:center;color:var(--muted);
 }
@@ -430,10 +440,37 @@ function getVideoId(url) {
   return null;
 }
 
+function getDriveId(url) {
+  try {
+    const u = new URL(url);
+    if (!u.hostname.includes("drive.google.com")) return null;
+    const match = u.pathname.match(/\/file\/d\/([^/]+)/);
+    if (match && match[1]) return match[1];
+    return u.searchParams.get("id");
+  } catch (e) {}
+  return null;
+}
+
 function getWatchUrl(song) {
   const id = song?.videoId || getVideoId(song?.url || "");
   if (id) return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
   return song?.url || "";
+}
+
+function openDrivePlayer(song, driveId, folder, index) {
+  const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+  openSheet(song.titulo || `Louvor ${index + 1}`, `
+    <iframe class="video-frame" src="${previewUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="driveNextBtn" ${index + 1 < folder.musicas.length ? "" : "disabled"}>⏭ Próximo louvor</button>
+      <button type="button" class="sheet-btn" id="driveOpenExtBtn">Abrir no navegador</button>
+    </div>
+  `);
+  $("driveNextBtn").onclick = () => {
+    closeSheet();
+    nextSong();
+  };
+  $("driveOpenExtBtn").onclick = () => openUrlInBrave(song.url);
 }
 
 function openUrlInBrave(targetUrl) {
@@ -718,7 +755,7 @@ function promptAddSong(folder) {
       </div>
       <div class="ios-input-row">
         <label for="songUrlInput">Link</label>
-        <input id="songUrlInput" type="url" placeholder="https://youtube.com/watch?v=...">
+        <input id="songUrlInput" type="url" placeholder="YouTube ou Google Drive">
       </div>
     </div>
     <div class="sheet-actions">
@@ -729,12 +766,13 @@ function promptAddSong(folder) {
   $("addSongSaveBtn").onclick = () => {
     const url = $("songUrlInput").value.trim();
     const videoId = getVideoId(url);
-    if (!videoId) {
-      notify("Informe um link válido do YouTube.");
+    const driveId = getDriveId(url);
+    if (!videoId && !driveId) {
+      notify("Informe um link válido do YouTube ou Google Drive.");
       return;
     }
     const titulo = $("songTitleInput").value.trim() || `Louvor ${folder.musicas.length + 1}`;
-    folder.musicas.push({ id: crypto.randomUUID(), titulo, url, videoId });
+    folder.musicas.push({ id: crypto.randomUUID(), titulo, url, videoId: videoId || null, driveId: driveId || null });
     closeSheet();
     saveData();
     render();
@@ -764,7 +802,7 @@ function promptEditSong(folder, index) {
       </div>
       <div class="ios-input-row">
         <label for="editSongUrlInput">Link</label>
-        <input id="editSongUrlInput" type="url" value="${esc(song.url || "")}" placeholder="https://youtube.com/watch?v=...">
+        <input id="editSongUrlInput" type="url" value="${esc(song.url || "")}" placeholder="YouTube ou Google Drive">
       </div>
     </div>
     <div class="sheet-actions">
@@ -775,14 +813,16 @@ function promptEditSong(folder, index) {
   $("editSongSaveBtn").onclick = () => {
     const url = $("editSongUrlInput").value.trim();
     const videoId = getVideoId(url);
-    if (!videoId) {
-      notify("Informe um link válido do YouTube.");
+    const driveId = getDriveId(url);
+    if (!videoId && !driveId) {
+      notify("Informe um link válido do YouTube ou Google Drive.");
       return;
     }
     const titulo = $("editSongTitleInput").value.trim() || `Louvor ${index + 1}`;
     song.titulo = titulo;
     song.url = url;
-    song.videoId = videoId;
+    song.videoId = videoId || null;
+    song.driveId = driveId || null;
     if (playingFolderId === folder.id && currentIndex === index) {
       $("nowTitle").textContent = titulo;
     }
@@ -796,9 +836,10 @@ function promptEditSong(folder, index) {
 function openSongMenu(folder, index) {
   const song = folder.musicas[index];
   if (!song) return;
+  const isDrive = Boolean(song.driveId || getDriveId(song.url || ""));
   openSheet(song.titulo || `Louvor ${index + 1}`, `
     <div class="sheet-actions">
-      <button type="button" class="sheet-btn primary" id="songMenuPlayBtn">▶ Tocar no Brave</button>
+      <button type="button" class="sheet-btn primary" id="songMenuPlayBtn">${isDrive ? "▶ Assistir no app" : "▶ Tocar no Brave"}</button>
       <button type="button" class="sheet-btn" id="songMenuEditBtn">✎ Editar nome ou link</button>
       <button type="button" class="sheet-btn" id="songMenuUpBtn" ${index === 0 ? "disabled" : ""}>↑ Mover para cima</button>
       <button type="button" class="sheet-btn" id="songMenuDownBtn" ${index === folder.musicas.length - 1 ? "disabled" : ""}>↓ Mover para baixo</button>
@@ -848,7 +889,13 @@ function playAt(folderId, index) {
   const f = data.pastas.find(x => x.id === folderId);
   if (!f || !f.musicas[index]) return;
   selectSong(folderId, index);
-  openUrlInBrave(getWatchUrl(f.musicas[index]));
+  const song = f.musicas[index];
+  const driveId = song.driveId || getDriveId(song.url || "");
+  if (driveId) {
+    openDrivePlayer(song, driveId, f, index);
+  } else {
+    openUrlInBrave(getWatchUrl(song));
+  }
 }
 
 function nextSong() {
@@ -857,8 +904,7 @@ function nextSong() {
   if (currentIndex + 1 < f.musicas.length) {
     playAt(f.id, currentIndex + 1);
   } else {
-    stopPlayer();
-    notify("A playlist terminou.");
+    notify("Fim da lista.");
   }
 }
 
