@@ -301,56 +301,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 /* Modal de vídeo (Google Drive /preview) */
 .video-frame{
-  width:100%;
-  height:52dvh;
-  min-height:280px;
-  max-height:480px;
-  border:0;
-  border-radius:0;
-  background:#000;
-  display:block;
+  width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
 }
-.sheet.is-video-sheet{
-  width:100%;
-  max-width:680px;
-  padding:12px 0 calc(16px + var(--safe-bottom));
-  border-radius:20px 20px 0 0;
-}
-.sheet.is-video-sheet .sheet-head{
-  padding:0 16px;
-}
-.sheet.is-video-sheet .sheet-actions{
-  padding:0 16px;
-}
-.sheet-backdrop.has-video-sheet{
-  padding:0;
-}
-@media (orientation: landscape) and (max-height: 520px){
-  .sheet.is-video-sheet{
-    max-width:100%;
-    height:100dvh;
-    padding:6px 0 calc(8px + var(--safe-bottom));
-    border-radius:0;
-    display:flex;
-    flex-direction:column;
-  }
-  .sheet.is-video-sheet .sheet-handle{display:none}
-  .sheet.is-video-sheet .sheet-head{margin-bottom:4px;padding:0 12px}
-  .sheet.is-video-sheet .sheet-head h2{font-size:15px}
-  .sheet.is-video-sheet .video-frame{
-    flex:1;
-    height:auto;
-    min-height:0;
-    max-height:none;
-  }
-  .sheet.is-video-sheet .sheet-actions{
-    margin-top:6px;
-    padding:0 12px;
-  }
-  .sheet.is-video-sheet .sheet-btn{
-    min-height:38px;
-    font-size:14px;
-  }
+.empty-state{
+  text-align:center;padding:34px 20px;color:var(--muted);
 }
 .empty-state .ico{font-size:38px;margin-bottom:8px;opacity:.75}
 .empty-state strong{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
@@ -601,28 +555,13 @@ function saveLocal() {
   saveStatusText = "Salvo neste dispositivo";
 }
 
-// Ler dados.json do GitHub
+// Ler dados.json da nuvem via Cloudflare Worker (sem precisar de token no app)
 async function lerDoGitHub() {
-  const cfg = getGHConfig();
-  if (!cfg) return false;
-
-  const url = `https://api.github.com/repos/${cfg.repo}/contents/dados.json?ref=${cfg.branch}&_t=${Date.now()}`;
-  const res = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      Accept: "application/vnd.github.v3+json"
-    }
-  });
-
-  if (res.status === 404) {
-    ghFileSha = null;
-    return false; // Arquivo ainda não existe, será criado no primeiro PUT
-  }
+  const url = `${B2_PROXY_URL.replace(/\/+$/, "")}/dados?_t=${Date.now()}`;
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-  const json = await res.json();
-  ghFileSha = json.sha;
-  const parsed = JSON.parse(base64ToUtf8(json.content));
+  const parsed = await res.json();
   if (parsed && Array.isArray(parsed.pastas)) {
     data = parsed;
     saveLocal();
@@ -631,59 +570,24 @@ async function lerDoGitHub() {
   return false;
 }
 
-// Gravar dados.json no GitHub (com busca do SHA mais recente para evitar erro 409)
+// Gravar dados.json na nuvem via Cloudflare Worker (sem precisar de token no app)
 async function saveData() {
   saveLocal();
-  const cfg = getGHConfig();
-  if (!cfg) {
-    updateStatusUI();
-    return;
-  }
-
-  saveStatusText = "Salvando em dados.json…";
+  saveStatusText = "Salvando na nuvem…";
   updateStatusUI();
 
   try {
-    const metaRes = await fetch(
-      `https://api.github.com/repos/${cfg.repo}/contents/dados.json?ref=${cfg.branch}&_t=${Date.now()}`,
-      {
-        headers: {
-          Authorization: `Bearer ${cfg.token}`,
-          Accept: "application/vnd.github.v3+json"
-        }
-      }
-    );
-    if (metaRes.ok) {
-      const metaJson = await metaRes.json();
-      ghFileSha = metaJson.sha;
-    } else if (metaRes.status === 404) {
-      ghFileSha = null;
-    }
-
-    const payload = {
-      message: `Atualização automática (${new Date().toISOString().slice(0, 10)})`,
-      content: utf8ToBase64(JSON.stringify(data, null, 2)),
-      branch: cfg.branch
-    };
-    if (ghFileSha) payload.sha = ghFileSha;
-
-    const putRes = await fetch(`https://api.github.com/repos/${cfg.repo}/contents/dados.json`, {
+    const putRes = await fetch(`${B2_PROXY_URL.replace(/\/+$/, "")}/dados`, {
       method: "PUT",
-      headers: {
-        Authorization: `Bearer ${cfg.token}`,
-        Accept: "application/vnd.github.v3+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data, null, 2)
     });
 
     if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
-    const putData = await putRes.json();
-    ghFileSha = putData?.content?.sha || ghFileSha;
-    saveStatusText = "Sincronizado no GitHub ✓";
+    saveStatusText = "Sincronizado na nuvem ✓";
   } catch (e) {
     saveStatusText = "Salvo localmente (offline)";
-    notify("Não foi possível sincronizar no GitHub.");
+    notify("Não foi possível sincronizar na nuvem.");
   }
   updateStatusUI();
 }
@@ -695,14 +599,12 @@ async function loadData() {
   }
   if (!Array.isArray(data.pastas)) data = { pastas: [] };
 
-  const cfg = getGHConfig();
-  if (cfg) {
-    try {
-      const pulled = await lerDoGitHub();
-      saveStatusText = pulled ? "Sincronizado no GitHub ✓" : "Pronto para sincronizar";
-    } catch (e) {
-      notify("Usando dados salvos neste dispositivo.");
-    }
+  try {
+    const pulled = await lerDoGitHub();
+    saveStatusText = pulled ? "Sincronizado na nuvem ✓" : "Pronto para sincronizar";
+  } catch (e) {
+    saveStatusText = "Salvo localmente (offline)";
+    notify("Usando dados salvos neste dispositivo.");
   }
 }
 
