@@ -1,3 +1,9 @@
 {
-  "pastas": []
+  "pastas": [
+    {
+      "id": "86a6b537-1a69-4231-9bc6-918d1bc6cd30",
+      "nome": "Culto de Domingo",
+      "musicas": []
+    }
+  ]
 }
