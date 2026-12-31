@@ -449,7 +449,7 @@ function getGHConfig() {
       }
     }
   } catch (_) {}
-  return { ...GH_DEFAULT_CONFIG };
+  return null;
 }
 
 function utf8ToBase64(str) {
@@ -1092,11 +1092,11 @@ function render() {
       <div class="grouped-list" style="padding:12px 16px">
         <div class="ios-input-row" style="padding:0">
           <label for="ghRepoInput" style="width:92px">Repo</label>
-          <input id="ghRepoInput" placeholder="usuario/repositorio" value="${esc(getGHConfig()?.repo || "")}">
+          <input id="ghRepoInput" placeholder="usuario/repositorio" value="${esc(getGHConfig()?.repo || GH_DEFAULT_CONFIG.repo)}">
         </div>
         <div class="ios-input-row" style="padding:0">
           <label for="ghBranchInput" style="width:92px">Branch</label>
-          <input id="ghBranchInput" placeholder="main" value="${esc(getGHConfig()?.branch || "main")}">
+          <input id="ghBranchInput" placeholder="main" value="${esc(getGHConfig()?.branch || GH_DEFAULT_CONFIG.branch)}">
         </div>
         <div class="ios-input-row" style="padding:0">
           <label for="ghTokenInput" style="width:92px">Token</label>
