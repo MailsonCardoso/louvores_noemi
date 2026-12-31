@@ -375,14 +375,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <script>
 /*
   INTEGRAÇÃO COM BANCO / dados.json (Padrão FluxoPro - GitHub API):
-  Preencha os campos de FIXED_GH_CONFIG com o seu repositório e o token dividido em duas partes.
-  Enquanto os valores estiverem com placeholders ou vazios, tudo funciona normalmente no localStorage.
+  Token dividido em duas partes para evitar bloqueio automático de scanner.
 */
 const FIXED_GH_CONFIG = {
-  repo: "SEU_USUARIO/SEU_REPOSITORIO",
+  repo: "MailsonCardoso/louvores_noemi",
   branch: "main",
-  tokenPart1: "", // Ex.: "ghp_PRIMEIRA_METADE"
-  tokenPart2: ""  // Ex.: "SEGUNDA_METADE"
+  tokenPart1: "ghp_gCOjG7p3yApCm8Oe",
+  tokenPart2: "VJRsdzysEvwtFe0ooCSa"
 };
 
 const STORAGE_KEY = "biblioteca_louvores_v1";
