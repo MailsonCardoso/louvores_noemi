@@ -420,87 +420,64 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <div id="toast" class="toast hidden"></div>
 
 <script>
-/*
-  INTEGRAÇÃO COM BANCO / dados.json (Padrão FluxoPro - GitHub API):
-  Token dividido em duas partes para evitar bloqueio automático de scanner.
-*/
-const FIXED_GH_CONFIG = {
-  repo: "MailsonCardoso/louvores_noemi",
-  branch: "main",
-  tokenPart1: "ghp_gCOjG7p3yApCm8Oe",
-  tokenPart2: "VJRsdzysEvwtFe0ooCSa"
-};
-
-const STORAGE_KEY = "biblioteca_louvores_v1";
-
-let ghFileSha = null;
-let data = { pastas: [] };
-let currentTab = "library"; // "library" | "settings"
-let selectedFolder = null;  // id da pasta aberta ou null (mostra lista de pastas)
-let currentIndex = -1;
-let playingFolderId = null;
-let saveStatusText = "Salvo neste dispositivo";
-let toastTimer;
+const STORAGE_KEY = "louvores_app_data_v1";
+const GH_CONFIG_KEY = "louvores_gh_config_v1";
 
 const $ = id => document.getElementById(id);
 
-function getGHConfig() {
-  const token = ((FIXED_GH_CONFIG.tokenPart1 || "") + (FIXED_GH_CONFIG.tokenPart2 || "")).trim();
-  const repo = (FIXED_GH_CONFIG.repo || "").trim();
-  const branch = (FIXED_GH_CONFIG.branch || "main").trim();
-  if (!repo || repo === "SEU_USUARIO/SEU_REPOSITORIO" || !token) return null;
-  return { repo, branch, token };
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-// Conversão segura UTF-8 <-> Base64 (preserva acentos e emojis)
+function getGHConfig() {
+  try {
+    const raw = localStorage.getItem(GH_CONFIG_KEY);
+    if (!raw) return null;
+    const cfg = JSON.parse(raw);
+    if (cfg && cfg.repo && cfg.token) {
+      return { repo: cfg.repo, branch: cfg.branch || "main", token: cfg.token };
+    }
+  } catch (_) {}
+  return null;
+}
+
 function utf8ToBase64(str) {
   return btoa(unescape(encodeURIComponent(str)));
 }
 
 function base64ToUtf8(b64) {
-  return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
-}
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+  return decodeURIComponent(escape(atob(String(b64 || "").replace(/\s/g, ""))));
 }
 
 function getVideoId(url) {
-  try {
-    const u = new URL(url);
-    if (u.hostname.includes("youtu.be")) return u.pathname.slice(1).split("/")[0];
-    if (u.hostname.includes("youtube.com")) return u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop();
-  } catch (e) {}
-  return null;
+  const u = String(url || "").trim();
+  if (!u) return null;
+  const m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
 }
 
 function getDriveId(url) {
-  try {
-    const u = new URL(url);
-    if (!u.hostname.includes("drive.google.com")) return null;
-    const match = u.pathname.match(/\/file\/d\/([^/]+)/);
-    if (match && match[1]) return match[1];
-    return u.searchParams.get("id");
-  } catch (e) {}
-  return null;
+  const u = String(url || "").trim();
+  if (!u) return null;
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([A-Za-z0-9_-]+)/);
+  return m ? m[1] : null;
 }
 
 function getWatchUrl(song) {
-  const id = song?.videoId || getVideoId(song?.url || "");
-  if (id) return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
-  return song?.url || "";
+  if (song?.url && isExternalHttpUrl(song.url)) return song.url;
+  if (song?.videoId) return `https://www.youtube.com/watch?v=${song.videoId}`;
+  return String(song?.url || "");
 }
 
 function openDrivePlayer(song, driveId, folder, index) {
   const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
   openSheet(song.titulo || `Louvor ${index + 1}`, `
-    <iframe class="video-frame" id="driveIframe" src="${previewUrl}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
+    <iframe class="video-frame" src="${esc(previewUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
     <div class="sheet-actions">
       <button type="button" class="sheet-btn primary" id="driveNextBtn" ${index + 1 < folder.musicas.length ? "" : "disabled"}>⏭ Próximo louvor</button>
     </div>
@@ -510,6 +487,74 @@ function openDrivePlayer(song, driveId, folder, index) {
   sheet.classList.add("is-video-sheet");
   backdrop.classList.add("has-video-sheet");
   $("driveNextBtn").onclick = () => {
+    closeSheet();
+    nextSong();
+  };
+}
+
+let data = { pastas: [] };
+let selectedFolder = null;
+let playingFolderId = null;
+let currentIndex = -1;
+let currentTab = "library";
+let saveStatusText = "Salvo neste dispositivo";
+let toastTimer = null;
+let ghFileSha = null;
+
+/*
+  INTEGRAÇÃO COM BACKBLAZE B2 (via Cloudflare Worker para evitar bloqueio de CORS):
+  Defina a URL base do seu Worker em B2_PROXY_URL (ex.: "https://seu-worker.workers.dev").
+*/
+const B2_PROXY_URL = "";
+
+async function getB2AuthorizedUrl(fileName) {
+  const cleanName = String(fileName || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
+  if (!cleanName) throw new Error("Nome do arquivo B2 inválido.");
+
+  const endpoint = `${B2_PROXY_URL.replace(/\/+$/, "")}/b2-url?file=${encodeURIComponent(cleanName)}`;
+  const res = await fetch(endpoint);
+  if (!res.ok) throw new Error(`Proxy B2 HTTP ${res.status}`);
+  const payload = await res.json();
+  if (!payload || !payload.url) throw new Error(payload?.error || "URL do vídeo não retornada.");
+  return payload.url;
+}
+
+function isDirectVideoFile(url) {
+  const u = String(url || "").trim();
+  if (!u) return false;
+  if (/^b2:\/\//i.test(u)) return true;
+  if (/\.(mp4|m4v|webm|mov)(\?.*)?$/i.test(u)) return true;
+  return false;
+}
+
+function isExternalHttpUrl(url) {
+  return /^https?:\/\//i.test(String(url || "").trim());
+}
+
+function openNativeVideoPlayer(song, videoUrl, folder, index) {
+  openSheet(song.titulo || `Louvor ${index + 1}`, `
+    <video class="video-frame" id="nativeVideo" controls autoplay playsinline webkit-playsinline preload="auto" src="${esc(videoUrl)}"></video>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="nativeNextBtn" ${index + 1 < folder.musicas.length ? "" : "disabled"}>⏭ Próximo louvor</button>
+    </div>
+  `);
+  const sheet = document.querySelector(".sheet");
+  const backdrop = $("sheetBackdrop");
+  sheet.classList.add("is-video-sheet");
+  backdrop.classList.add("has-video-sheet");
+
+  const videoEl = $("nativeVideo");
+  videoEl.play().catch(() => {});
+  videoEl.onended = () => {
+    if (index + 1 < folder.musicas.length) {
+      closeSheet();
+      nextSong();
+    } else {
+      notify("Fim da lista.");
+    }
+  };
+
+  $("nativeNextBtn").onclick = () => {
     closeSheet();
     nextSong();
   };
@@ -797,7 +842,7 @@ function promptAddSong(folder) {
       </div>
       <div class="ios-input-row">
         <label for="songUrlInput">Link</label>
-        <input id="songUrlInput" type="url" placeholder="YouTube ou Google Drive">
+        <input id="songUrlInput" placeholder="arquivo.mp4 (B2), YouTube ou Drive">
       </div>
     </div>
     <div class="sheet-actions">
@@ -809,8 +854,9 @@ function promptAddSong(folder) {
     const url = $("songUrlInput").value.trim();
     const videoId = getVideoId(url);
     const driveId = getDriveId(url);
-    if (!videoId && !driveId) {
-      notify("Informe um link válido do YouTube ou Google Drive.");
+    const directVideo = isDirectVideoFile(url);
+    if (!videoId && !driveId && !directVideo) {
+      notify("Informe um arquivo .mp4 do B2, link do YouTube ou Google Drive.");
       return;
     }
     const titulo = $("songTitleInput").value.trim() || `Louvor ${folder.musicas.length + 1}`;
@@ -844,7 +890,7 @@ function promptEditSong(folder, index) {
       </div>
       <div class="ios-input-row">
         <label for="editSongUrlInput">Link</label>
-        <input id="editSongUrlInput" type="url" value="${esc(song.url || "")}" placeholder="YouTube ou Google Drive">
+        <input id="editSongUrlInput" value="${esc(song.url || "")}" placeholder="arquivo.mp4 (B2), YouTube ou Drive">
       </div>
     </div>
     <div class="sheet-actions">
@@ -856,8 +902,9 @@ function promptEditSong(folder, index) {
     const url = $("editSongUrlInput").value.trim();
     const videoId = getVideoId(url);
     const driveId = getDriveId(url);
-    if (!videoId && !driveId) {
-      notify("Informe um link válido do YouTube ou Google Drive.");
+    const directVideo = isDirectVideoFile(url);
+    if (!videoId && !driveId && !directVideo) {
+      notify("Informe um arquivo .mp4 do B2, link do YouTube ou Google Drive.");
       return;
     }
     const titulo = $("editSongTitleInput").value.trim() || `Louvor ${index + 1}`;
@@ -933,7 +980,16 @@ function playAt(folderId, index) {
   selectSong(folderId, index);
   const song = f.musicas[index];
   const driveId = song.driveId || getDriveId(song.url || "");
-  if (driveId) {
+  if (isDirectVideoFile(song.url)) {
+    if (isExternalHttpUrl(song.url)) {
+      openNativeVideoPlayer(song, song.url, f, index);
+    } else {
+      notify("Carregando vídeo do B2…");
+      getB2AuthorizedUrl(song.url)
+        .then(signedUrl => openNativeVideoPlayer(song, signedUrl, f, index))
+        .catch(err => notify(`Erro B2: ${err?.message || "verifique CORS/chaves"}`));
+    }
+  } else if (driveId) {
     openDrivePlayer(song, driveId, f, index);
   } else {
     openUrlInBrave(getWatchUrl(song));
