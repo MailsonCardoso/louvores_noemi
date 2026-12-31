@@ -505,7 +505,7 @@ let ghFileSha = null;
   INTEGRAÇÃO COM BACKBLAZE B2 (via Cloudflare Worker para evitar bloqueio de CORS):
   Defina a URL base do seu Worker em B2_PROXY_URL (ex.: "https://seu-worker.workers.dev").
 */
-const B2_PROXY_URL = "";
+const B2_PROXY_URL = "https://b2-louvores.dutrel-dutrel1.workers.dev";
 
 async function getB2AuthorizedUrl(fileName) {
   const cleanName = String(fileName || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
