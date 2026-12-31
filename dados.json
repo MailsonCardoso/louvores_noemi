@@ -3,7 +3,14 @@
     {
       "id": "exemplo-culto-domingo",
       "nome": "Culto de Domingo",
-      "musicas": []
+      "musicas": [
+        {
+          "id": "968470bb-e701-4bf2-8966-e58d3bc4e331",
+          "titulo": "João viu",
+          "url": "https://youtu.be/ik111c-d9x4?si=-9gpf0UgH2QGdHvX",
+          "videoId": "ik111c-d9x4"
+        }
+      ]
     }
   ]
 }
