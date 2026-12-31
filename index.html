@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Biblioteca de Louvores</title>
+<style>
+:root{
+  --bg:#000000;
+  --surface:#1c1c1e;
+  --surface2:#2c2c2e;
+  --surface3:#3a3a3c;
+  --sep:rgba(255,255,255,0.12);
+  --text:#ffffff;
+  --muted:#8e8e93;
+  --accent:#30d158;
+  --accent-bg:rgba(48,209,88,0.14);
+  --danger:#ff453a;
+  --blur-bg:rgba(28,28,30,0.78);
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;overscroll-behavior-y:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* Login estilo iOS */
+.login{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:radial-gradient(circle at top,#14251c 0%,#000000 55%);
+}
+.login-card{
+  width:min(100%,390px);
+  text-align:center;
+}
+.app-icon{
+  width:72px;height:72px;margin:0 auto 18px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#30d158,#148a3b);
+  display:grid;place-items:center;
+  font-size:34px;color:#000;
+  box-shadow:0 12px 35px rgba(48,209,88,0.28);
+}
+.login h1{font-size:28px;font-weight:700;letter-spacing:-0.4px;margin:0 0 6px}
+.login .subtitle{color:var(--muted);font-size:15px;margin-bottom:26px}
+.ios-group{
+  background:var(--surface);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:18px;
+  text-align:left;
+}
+.ios-input-row{
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  min-height:50px;
+}
+.ios-input-row + .ios-input-row{border-top:0.5px solid var(--sep)}
+.ios-input-row label{width:76px;font-size:15px;color:var(--text);flex-shrink:0}
+.ios-input-row input{
+  flex:1;min-width:0;border:0;background:transparent;
+  color:var(--text);font-size:16px;padding:12px 0;outline:none;
+}
+.ios-input-row input::placeholder{color:#636366}
+.btn-primary{
+  width:100%;min-height:50px;border-radius:14px;
+  background:var(--accent);color:#000;font-weight:650;font-size:17px;
+  transition:opacity .15s,transform .1s;
+}
+.btn-primary:active{opacity:.85;transform:scale(.985)}
+.error{color:var(--danger);font-size:13px;min-height:20px;margin-top:10px}
+
+/* Estrutura App iOS */
+.app-shell{
+  min-height:100vh;
+  max-width:760px;
+  margin:0 auto;
+  padding-bottom:calc(150px + var(--safe-bottom));
+}
+
+/* Barra superior translúcida */
+.navbar{
+  position:sticky;top:0;z-index:20;
+  padding:calc(10px + var(--safe-top)) 16px 10px;
+  background:rgba(0,0,0,0.72);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:0.5px solid rgba(255,255,255,0.08);
+}
+.nav-btn{
+  color:var(--accent);font-size:16px;font-weight:500;
+  padding:6px 4px;display:inline-flex;align-items:center;gap:4px;
+  min-height:36px;
+}
+.nav-btn.danger{color:var(--danger)}
+.nav-title{font-size:17px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Cabeçalho grande estilo iOS */
+.large-header{
+  padding:14px 18px 8px;
+}
+.large-header h1{
+  font-size:32px;font-weight:700;letter-spacing:-0.6px;margin:0;
+}
+.status-line{
+  display:flex;align-items:center;gap:6px;
+  color:var(--muted);font-size:13px;margin-top:4px;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;
+}
+
+/* Seções agrupadas (Inset Grouped List) */
+.section-label{
+  font-size:12px;text-transform:uppercase;letter-spacing:0.6px;
+  color:var(--muted);padding:18px 20px 8px;
+}
+.grouped-list{
+  margin:0 16px;
+  background:var(--surface);
+  border-radius:14px;
+  overflow:hidden;
+}
+.list-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  min-height:56px;
+  width:100%;
+  text-align:left;
+  position:relative;
+  transition:background .12s;
+}
+.list-row:active{background:var(--surface2)}
+.list-row + .list-row::before{
+  content:"";position:absolute;top:0;right:0;left:60px;height:0.5px;background:var(--sep);
+}
+.list-row.no-icon + .list-row::before{left:16px}
+.row-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--accent-bg);color:var(--accent);
+  display:grid;place-items:center;font-size:17px;flex-shrink:0;
+}
+.row-icon.gray{background:var(--surface2);color:var(--text)}
+.row-icon.red{background:rgba(255,69,58,0.16);color:var(--danger)}
+.row-body{flex:1;min-width:0}
+.row-title{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.row-meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;flex-shrink:0}
+.chevron{color:#5c5c60;font-size:19px;line-height:1}
+
+/* Ações da Playlist */
+.playlist-hero{
+  padding:14px 18px 6px;
+}
+.playlist-hero h2{
+  font-size:28px;font-weight:700;letter-spacing:-0.5px;margin:0 0 4px;
+}
+.hero-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:12px 16px 6px;
+}
+.pill-action{
+  min-height:46px;border-radius:12px;
+  background:var(--surface);color:var(--accent);
+  font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.pill-action.primary{background:var(--accent);color:#000}
+.pill-action:active{opacity:.8}
+
+/* Linha de música */
+.song-row{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;min-height:60px;position:relative;
+}
+.song-row.active{background:rgba(48,209,88,0.1)}
+.song-row + .song-row::before{
+  content:"";position:absolute;top:0;right:0;left:54px;height:0.5px;background:var(--sep);
+}
+.song-index{
+  width:28px;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;
+}
+.song-row.active .song-index{color:var(--accent);font-weight:700}
+.song-tap{flex:1;min-width:0;text-align:left;padding:2px 0}
+.song-more{
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  color:var(--muted);font-size:20px;flex-shrink:0;
+}
+.song-more:active{background:var(--surface2)}
+
+/* Mini Player Flutuante estilo Apple Music */
+.mini-player{
+  position:fixed;left:12px;right:12px;
+  bottom:calc(68px + var(--safe-bottom));
+  max-width:736px;margin:0 auto;
+  z-index:25;
+  background:rgba(36,36,38,0.88);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:0.5px solid rgba(255,255,255,0.14);
+  border-radius:16px;
+  padding:10px 12px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 12px 36px rgba(0,0,0,0.55);
+}
+.mini-art{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(145deg,#30d158,#146e32);
+  color:#000;display:grid;place-items:center;font-size:19px;flex-shrink:0;
+}
+.mini-info{flex:1;min-width:0}
+.mini-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-btn{
+  width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;color:var(--text);font-size:18px;
+}
+.mini-btn:active{background:rgba(255,255,255,0.12)}
+
+/* Tab Bar inferior estilo iOS */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:24;
+  background:rgba(18,18,20,0.85);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-top:0.5px solid var(--sep);
+  padding:6px 12px calc(8px + var(--safe-bottom));
+  display:flex;justify-content:space-around;
+}
+.tab-item{
+  flex:1;max-width:140px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--muted);font-size:11px;font-weight:500;padding:4px 0;
+}
+.tab-item .tab-ico{font-size:21px;line-height:1.1}
+.tab-item.active{color:var(--accent)}
+
+/* Bottom Sheet Modal estilo iOS */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:40;
+  background:rgba(0,0,0,0.58);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:12px;
+  padding-bottom:calc(12px + var(--safe-bottom));
+}
+.sheet{
+  width:min(100%,520px);
+  background:#1c1c1e;
+  border-radius:20px;
+  padding:12px 16px 16px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
+  animation:slideUp .2s ease-out;
+}
+@keyframes slideUp{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.sheet-handle{
+  width:38px;height:5px;border-radius:999px;
+  background:rgba(255,255,255,0.22);margin:0 auto 12px;
+}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.sheet-head h2{font-size:18px;font-weight:650;margin:0}
+.sheet-actions{
+  display:flex;flex-direction:column;gap:8px;margin-top:14px;
+}
+.sheet-btn{
+  width:100%;min-height:48px;border-radius:13px;
+  background:var(--surface2);color:var(--text);
+  font-size:16px;font-weight:550;
+}
+.sheet-btn.primary{background:var(--accent);color:#000;font-weight:650}
+.sheet-btn.danger{color:var(--danger)}
+.sheet-btn:active{opacity:.82}
+
+.empty-state{
+  padding:36px 20px;text-align:center;color:var(--muted);
+}
+.empty-state .ico{font-size:38px;margin-bottom:8px;opacity:.75}
+.empty-state strong{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
+
+.toast{
+  position:fixed;top:calc(62px + var(--safe-top));left:50%;transform:translateX(-50%);
+  z-index:50;
+  background:rgba(44,44,46,0.96);
+  border:0.5px solid rgba(255,255,255,0.16);
+  color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;font-weight:500;
+  box-shadow:0 8px 28px rgba(0,0,0,0.45);
+  max-width:calc(100% - 32px);text-align:center;
+}
+</style>
+</head>
+<body>
+
+<!-- Tela de Login -->
+<section id="loginView" class="login">
+  <div class="login-card">
+    <div class="app-icon">♫</div>
+    <h1>Louvores</h1>
+    <div class="subtitle">Suas playlists organizadas no estilo iOS</div>
+    <form id="loginForm">
+      <div class="ios-group">
+        <div class="ios-input-row">
+          <label for="username">Usuário</label>
+          <input id="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="admin" required>
+        </div>
+        <div class="ios-input-row">
+          <label for="password">Senha</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="•••••" required>
+        </div>
+      </div>
+      <button class="btn-primary" type="submit">Entrar</button>
+      <div id="loginError" class="error"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Aplicativo Principal -->
+<main id="appView" class="app-shell hidden">
+  <!-- Navbar fixa translúcida -->
+  <header class="navbar">
+    <button type="button" class="nav-btn" id="navLeftBtn"></button>
+    <div class="nav-title" id="navTitle"></div>
+    <button type="button" class="nav-btn" id="navRightBtn"></button>
+  </header>
+
+  <!-- Conteúdo dinâmico das telas -->
+  <div id="viewRoot"></div>
+
+  <!-- Mini Player Flutuante -->
+  <div id="miniPlayer" class="mini-player hidden">
+    <div class="mini-art">♫</div>
+    <div class="mini-info" id="miniInfoTap">
+      <div class="mini-title" id="nowTitle">Nenhum louvor</div>
+      <div class="mini-sub" id="nowSubtitle">Selecione uma música</div>
+    </div>
+    <button type="button" class="mini-btn" id="playBtn" title="Reproduzir">▶</button>
+    <button type="button" class="mini-btn" id="nextBtn" title="Próximo">⏭</button>
+  </div>
+
+  <!-- Tab Bar inferior -->
+  <nav class="tabbar" aria-label="Navegação principal">
+    <button type="button" class="tab-item active" id="tabLibrary">
+      <span class="tab-ico">♫</span>
+      <span>Listas</span>
+    </button>
+    <button type="button" class="tab-item" id="tabSettings">
+      <span class="tab-ico">⚙</span>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+</main>
+
+<!-- Input oculto para importar dados.json -->
+<input type="file" id="importFileInput" accept="application/json,.json" class="hidden">
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/*
+  INTEGRAÇÃO COM BANCO / dados.json (Padrão FluxoPro - GitHub API):
+  Preencha os campos de FIXED_GH_CONFIG com o seu repositório e o token dividido em duas partes.
+  Enquanto os valores estiverem com placeholders ou vazios, tudo funciona normalmente no localStorage.
+*/
+const FIXED_GH_CONFIG = {
+  repo: "SEU_USUARIO/SEU_REPOSITORIO",
+  branch: "main",
+  tokenPart1: "", // Ex.: "ghp_PRIMEIRA_METADE"
+  tokenPart2: ""  // Ex.: "SEGUNDA_METADE"
+};
+
+const STORAGE_KEY = "biblioteca_louvores_v1";
+
+let ghFileSha = null;
+let data = { pastas: [] };
+let currentTab = "library"; // "library" | "settings"
+let selectedFolder = null;  // id da pasta aberta ou null (mostra lista de pastas)
+let currentIndex = -1;
+let playingFolderId = null;
+let saveStatusText = "Salvo neste dispositivo";
+let toastTimer;
+
+const $ = id => document.getElementById(id);
+
+function getGHConfig() {
+  const token = ((FIXED_GH_CONFIG.tokenPart1 || "") + (FIXED_GH_CONFIG.tokenPart2 || "")).trim();
+  const repo = (FIXED_GH_CONFIG.repo || "").trim();
+  const branch = (FIXED_GH_CONFIG.branch || "main").trim();
+  if (!repo || repo === "SEU_USUARIO/SEU_REPOSITORIO" || !token) return null;
+  return { repo, branch, token };
+}
+
+// Conversão segura UTF-8 <-> Base64 (preserva acentos e emojis)
+function utf8ToBase64(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+function base64ToUtf8(b64) {
+  return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function getVideoId(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes("youtu.be")) return u.pathname.slice(1).split("/")[0];
+    if (u.hostname.includes("youtube.com")) return u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop();
+  } catch (e) {}
+  return null;
+}
+
+function getWatchUrl(song) {
+  const id = song?.videoId || getVideoId(song?.url || "");
+  if (id) return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+  return song?.url || "";
+}
+
+function openUrlInBrave(targetUrl) {
+  const cleanUrl = String(targetUrl || "").trim();
+  if (!cleanUrl) return;
+
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    window.location.href = `brave://open-url?url=${encodeURIComponent(cleanUrl)}`;
+    return;
+  }
+
+  if (isAndroid) {
+    try {
+      const parsed = new URL(cleanUrl, location.href);
+      const scheme = parsed.protocol.replace(":", "");
+      if (scheme === "http" || scheme === "https") {
+        window.location.href = `intent://${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}#Intent;scheme=${scheme};package=com.brave.browser;end`;
+        return;
+      }
+    } catch (_) {}
+  }
+
+  window.open(cleanUrl, "_blank", "noopener,noreferrer");
+}
+
+function saveLocal() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  saveStatusText = "Salvo neste dispositivo";
+}
+
+// Ler dados.json do GitHub
+async function lerDoGitHub() {
+  const cfg = getGHConfig();
+  if (!cfg) return false;
+
+  const url = `https://api.github.com/repos/${cfg.repo}/contents/dados.json?ref=${cfg.branch}&_t=${Date.now()}`;
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: "application/vnd.github.v3+json"
+    }
+  });
+
+  if (res.status === 404) {
+    ghFileSha = null;
+    return false; // Arquivo ainda não existe, será criado no primeiro PUT
+  }
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const json = await res.json();
+  ghFileSha = json.sha;
+  const parsed = JSON.parse(base64ToUtf8(json.content));
+  if (parsed && Array.isArray(parsed.pastas)) {
+    data = parsed;
+    saveLocal();
+    return true;
+  }
+  return false;
+}
+
+// Gravar dados.json no GitHub (com busca do SHA mais recente para evitar erro 409)
+async function saveData() {
+  saveLocal();
+  const cfg = getGHConfig();
+  if (!cfg) {
+    updateStatusUI();
+    return;
+  }
+
+  saveStatusText = "Salvando em dados.json…";
+  updateStatusUI();
+
+  try {
+    const metaRes = await fetch(
+      `https://api.github.com/repos/${cfg.repo}/contents/dados.json?ref=${cfg.branch}&_t=${Date.now()}`,
+      {
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: "application/vnd.github.v3+json"
+        }
+      }
+    );
+    if (metaRes.ok) {
+      const metaJson = await metaRes.json();
+      ghFileSha = metaJson.sha;
+    } else if (metaRes.status === 404) {
+      ghFileSha = null;
+    }
+
+    const payload = {
+      message: `Atualização automática (${new Date().toISOString().slice(0, 10)})`,
+      content: utf8ToBase64(JSON.stringify(data, null, 2)),
+      branch: cfg.branch
+    };
+    if (ghFileSha) payload.sha = ghFileSha;
+
+    const putRes = await fetch(`https://api.github.com/repos/${cfg.repo}/contents/dados.json`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: "application/vnd.github.v3+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+    const putData = await putRes.json();
+    ghFileSha = putData?.content?.sha || ghFileSha;
+    saveStatusText = "Sincronizado no GitHub ✓";
+  } catch (e) {
+    saveStatusText = "Salvo localmente (offline)";
+    notify("Não foi possível sincronizar no GitHub.");
+  }
+  updateStatusUI();
+}
+
+async function loadData() {
+  const cached = localStorage.getItem(STORAGE_KEY);
+  if (cached) {
+    try { data = JSON.parse(cached); } catch (e) {}
+  }
+  if (!Array.isArray(data.pastas)) data = { pastas: [] };
+
+  const cfg = getGHConfig();
+  if (cfg) {
+    try {
+      const pulled = await lerDoGitHub();
+      saveStatusText = pulled ? "Sincronizado no GitHub ✓" : "Pronto para sincronizar";
+    } catch (e) {
+      notify("Usando dados salvos neste dispositivo.");
+    }
+  }
+}
+
+function stopPlayer() {
+  playingFolderId = null;
+  currentIndex = -1;
+  $("miniPlayer").classList.add("hidden");
+  $("nowTitle").textContent = "Nenhum louvor";
+  $("nowSubtitle").textContent = "Selecione uma música";
+}
+
+function notify(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+}
+
+function updateStatusUI() {
+  const el = $("syncStatusText");
+  if (el) el.textContent = saveStatusText;
+}
+
+function activeFolder() {
+  return data.pastas.find(f => f.id === selectedFolder) || null;
+}
+
+function playingFolder() {
+  return data.pastas.find(f => f.id === playingFolderId) || null;
+}
+
+function closeSheet() {
+  $("modalRoot").innerHTML = "";
+}
+
+function openSheet(title, bodyHtml) {
+  $("modalRoot").innerHTML = `
+    <div class="sheet-backdrop" id="sheetBackdrop">
+      <div class="sheet" role="dialog" aria-modal="true">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2>${esc(title)}</h2>
+          <button type="button" class="nav-btn" id="sheetCloseBtn">Fechar</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    </div>`;
+  $("sheetCloseBtn").onclick = closeSheet;
+  $("sheetBackdrop").onclick = e => {
+    if (e.target.id === "sheetBackdrop") closeSheet();
+  };
+}
+
+function confirmSheet(title, message, onConfirm, confirmLabel = "Confirmar") {
+  openSheet(title, `
+    <p class="muted" style="margin:0 0 14px;font-size:15px">${esc(message)}</p>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn danger" id="confirmYesBtn">${esc(confirmLabel)}</button>
+      <button type="button" class="sheet-btn" id="confirmNoBtn">Cancelar</button>
+    </div>
+  `);
+  $("confirmNoBtn").onclick = closeSheet;
+  $("confirmYesBtn").onclick = () => {
+    closeSheet();
+    onConfirm();
+  };
+}
+
+function promptNewFolder() {
+  openSheet("Nova lista", `
+    <div class="ios-group">
+      <div class="ios-input-row">
+        <label for="newFolderName">Nome</label>
+        <input id="newFolderName" placeholder="Ex.: Culto de Domingo" maxlength="70">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="createFolderSaveBtn">Criar lista</button>
+    </div>
+  `);
+  setTimeout(() => $("newFolderName")?.focus(), 40);
+  $("createFolderSaveBtn").onclick = () => {
+    const nome = $("newFolderName").value.trim();
+    if (!nome) return;
+    const f = { id: crypto.randomUUID(), nome, musicas: [] };
+    data.pastas.push(f);
+    selectedFolder = f.id;
+    closeSheet();
+    saveData();
+    render();
+  };
+}
+
+function openFolderMenu(folder) {
+  openSheet(folder.nome, `
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn" id="menuRenameBtn">Renomear lista</button>
+      <button type="button" class="sheet-btn danger" id="menuDeleteFolderBtn">Excluir lista</button>
+    </div>
+  `);
+  $("menuRenameBtn").onclick = () => {
+    openSheet("Renomear lista", `
+      <div class="ios-group">
+        <div class="ios-input-row">
+          <label for="renameFolderInput">Nome</label>
+          <input id="renameFolderInput" value="${esc(folder.nome)}" maxlength="70">
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-btn primary" id="renameSaveBtn">Salvar</button>
+      </div>
+    `);
+    setTimeout(() => $("renameFolderInput")?.focus(), 40);
+    $("renameSaveBtn").onclick = () => {
+      const n = $("renameFolderInput").value.trim();
+      if (!n) return;
+      folder.nome = n;
+      closeSheet();
+      saveData();
+      render();
+    };
+  };
+  $("menuDeleteFolderBtn").onclick = () => {
+    confirmSheet(
+      "Excluir lista",
+      `Tem certeza que deseja excluir "${folder.nome}" e todos os seus louvores?`,
+      () => {
+        if (playingFolderId === folder.id) stopPlayer();
+        data.pastas = data.pastas.filter(x => x.id !== folder.id);
+        selectedFolder = null;
+        saveData();
+        render();
+      },
+      "Excluir"
+    );
+  };
+}
+
+function promptAddSong(folder) {
+  openSheet("Adicionar louvor", `
+    <div class="ios-group">
+      <div class="ios-input-row">
+        <label for="songTitleInput">Título</label>
+        <input id="songTitleInput" placeholder="Ex.: Te Agradeço">
+      </div>
+      <div class="ios-input-row">
+        <label for="songUrlInput">Link</label>
+        <input id="songUrlInput" type="url" placeholder="https://youtube.com/watch?v=...">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="addSongSaveBtn">Adicionar</button>
+    </div>
+  `);
+  setTimeout(() => $("songTitleInput")?.focus(), 40);
+  $("addSongSaveBtn").onclick = () => {
+    const url = $("songUrlInput").value.trim();
+    const videoId = getVideoId(url);
+    if (!videoId) {
+      notify("Informe um link válido do YouTube.");
+      return;
+    }
+    const titulo = $("songTitleInput").value.trim() || `Louvor ${folder.musicas.length + 1}`;
+    folder.musicas.push({ id: crypto.randomUUID(), titulo, url, videoId });
+    closeSheet();
+    saveData();
+    render();
+  };
+}
+
+function moveSong(folder, index, delta) {
+  const target = index + delta;
+  if (target < 0 || target >= folder.musicas.length) return;
+  [folder.musicas[index], folder.musicas[target]] = [folder.musicas[target], folder.musicas[index]];
+  if (playingFolderId === folder.id) {
+    if (currentIndex === index) currentIndex = target;
+    else if (currentIndex === target) currentIndex = index;
+  }
+  saveData();
+  render();
+}
+
+function openSongMenu(folder, index) {
+  const song = folder.musicas[index];
+  if (!song) return;
+  openSheet(song.titulo || `Louvor ${index + 1}`, `
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="songMenuPlayBtn">▶ Tocar no Brave</button>
+      <button type="button" class="sheet-btn" id="songMenuUpBtn" ${index === 0 ? "disabled" : ""}>↑ Mover para cima</button>
+      <button type="button" class="sheet-btn" id="songMenuDownBtn" ${index === folder.musicas.length - 1 ? "disabled" : ""}>↓ Mover para baixo</button>
+      <button type="button" class="sheet-btn danger" id="songMenuDelBtn">Excluir louvor</button>
+    </div>
+  `);
+  $("songMenuPlayBtn").onclick = () => {
+    closeSheet();
+    playAt(folder.id, index);
+  };
+  $("songMenuUpBtn").onclick = () => {
+    closeSheet();
+    moveSong(folder, index, -1);
+  };
+  $("songMenuDownBtn").onclick = () => {
+    closeSheet();
+    moveSong(folder, index, 1);
+  };
+  $("songMenuDelBtn").onclick = () => {
+    confirmSheet("Excluir louvor", `Remover "${song.titulo}" desta lista?`, () => {
+      folder.musicas.splice(index, 1);
+      if (playingFolderId === folder.id && currentIndex >= folder.musicas.length) {
+        stopPlayer();
+      }
+      saveData();
+      render();
+    }, "Excluir");
+  };
+}
+
+function playAt(folderId, index) {
+  const f = data.pastas.find(x => x.id === folderId);
+  if (!f || !f.musicas[index]) return;
+  playingFolderId = folderId;
+  currentIndex = index;
+  const m = f.musicas[index];
+  $("nowTitle").textContent = m.titulo || `Louvor ${index + 1}`;
+  $("nowSubtitle").textContent = `${f.nome} • ${index + 1}/${f.musicas.length}`;
+  $("miniPlayer").classList.remove("hidden");
+  render();
+  openUrlInBrave(getWatchUrl(m));
+}
+
+function nextSong() {
+  const f = playingFolder();
+  if (!f || !f.musicas.length) return;
+  if (currentIndex + 1 < f.musicas.length) {
+    playAt(f.id, currentIndex + 1);
+  } else {
+    stopPlayer();
+    notify("A playlist terminou.");
+  }
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "dados.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  notify("dados.json exportado!");
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const user = $("username").value.trim().toLowerCase();
+  const pass = $("password").value.trim();
+  if (user === "admin" && pass === "admin") {
+    $("loginError").textContent = "";
+    await loadData();
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    render();
+  } else {
+    $("loginError").textContent = "Usuário ou senha incorretos.";
+  }
+});
+
+$("importFileInput").addEventListener("change", async e => {
+  const file = e.target.files?.[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    if (!parsed || !Array.isArray(parsed.pastas)) throw new Error("Formato inválido");
+    data = parsed;
+    selectedFolder = null;
+    stopPlayer();
+    await saveData();
+    render();
+    notify("dados.json importado com sucesso!");
+  } catch (err) {
+    notify("Arquivo dados.json inválido.");
+  }
+});
+
+/* Renderização das telas */
+function render() {
+  $("tabLibrary").classList.toggle("active", currentTab === "library");
+  $("tabSettings").classList.toggle("active", currentTab === "settings");
+
+  const leftBtn = $("navLeftBtn");
+  const rightBtn = $("navRightBtn");
+  const navTitle = $("navTitle");
+  leftBtn.className = "nav-btn";
+  rightBtn.className = "nav-btn";
+
+  if (currentTab === "settings") {
+    leftBtn.textContent = "";
+    leftBtn.onclick = null;
+    navTitle.textContent = "Ajustes";
+    rightBtn.textContent = "";
+    rightBtn.onclick = null;
+
+    $("viewRoot").innerHTML = `
+      <div class="large-header">
+        <h1>Ajustes</h1>
+        <div class="status-line"><span class="status-dot"></span><span id="syncStatusText">${esc(saveStatusText)}</span></div>
+      </div>
+
+      <div class="section-label">Banco de dados (dados.json)</div>
+      <div class="grouped-list">
+        <button type="button" class="list-row" id="exportJsonBtn">
+          <div class="row-icon">↓</div>
+          <div class="row-body">
+            <div class="row-title">Exportar dados.json</div>
+            <div class="row-sub">Baixar backup de todas as suas listas</div>
+          </div>
+          <div class="chevron">›</div>
+        </button>
+        <button type="button" class="list-row" id="importJsonBtn">
+          <div class="row-icon gray">↑</div>
+          <div class="row-body">
+            <div class="row-title">Importar dados.json</div>
+            <div class="row-sub">Restaurar ou carregar listas de um arquivo</div>
+          </div>
+          <div class="chevron">›</div>
+        </button>
+      </div>
+
+      <div class="section-label">Conta</div>
+      <div class="grouped-list">
+        <button type="button" class="list-row" id="logoutRowBtn">
+          <div class="row-icon red">⎋</div>
+          <div class="row-body">
+            <div class="row-title" style="color:var(--danger)">Sair da conta</div>
+          </div>
+        </button>
+      </div>
+    `;
+
+    $("exportJsonBtn").onclick = exportJson;
+    $("importJsonBtn").onclick = () => $("importFileInput").click();
+    $("logoutRowBtn").onclick = () => {
+      stopPlayer();
+      $("appView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+    };
+    return;
+  }
+
+  const folder = activeFolder();
+
+  if (!folder) {
+    // Tela inicial: Minhas Listas
+    leftBtn.textContent = "";
+    leftBtn.onclick = null;
+    navTitle.textContent = "";
+    rightBtn.textContent = "＋ Nova";
+    rightBtn.onclick = promptNewFolder;
+
+    $("viewRoot").innerHTML = `
+      <div class="large-header">
+        <h1>Louvores</h1>
+        <div class="status-line"><span class="status-dot"></span><span id="syncStatusText">${esc(saveStatusText)}</span></div>
+      </div>
+      <div class="section-label">Minhas listas</div>
+      ${data.pastas.length
+        ? `<div class="grouped-list">
+            ${data.pastas.map(f => `
+              <button type="button" class="list-row" data-open-folder="${f.id}">
+                <div class="row-icon">♫</div>
+                <div class="row-body">
+                  <div class="row-title">${esc(f.nome)}</div>
+                  <div class="row-sub">${f.musicas.length} ${f.musicas.length === 1 ? "louvor" : "louvores"}</div>
+                </div>
+                <div class="row-meta"><span class="chevron">›</span></div>
+              </button>`).join("")}
+          </div>`
+        : `<div class="grouped-list">
+            <div class="empty-state">
+              <div class="ico">♫</div>
+              <strong>Nenhuma lista ainda</strong>
+              <div class="small">Toque em “＋ Nova” para criar sua primeira playlist.</div>
+            </div>
+          </div>`}
+    `;
+
+    document.querySelectorAll("[data-open-folder]").forEach(b => {
+      b.onclick = () => {
+        selectedFolder = b.dataset.openFolder;
+        render();
+      };
+    });
+    return;
+  }
+
+  // Tela interna: Dentro de uma playlist
+  leftBtn.textContent = "‹ Listas";
+  leftBtn.onclick = () => { selectedFolder = null; render(); };
+  navTitle.textContent = folder.nome;
+  rightBtn.textContent = "⋯";
+  rightBtn.onclick = () => openFolderMenu(folder);
+
+  $("viewRoot").innerHTML = `
+    <div class="playlist-hero">
+      <h2>${esc(folder.nome)}</h2>
+      <div class="muted small">${folder.musicas.length} ${folder.musicas.length === 1 ? "louvor" : "louvores"}</div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="pill-action primary" id="playAllBtn" ${folder.musicas.length ? "" : "disabled"}>▶ Tocar lista</button>
+      <button type="button" class="pill-action" id="addSongBtn">＋ Adicionar</button>
+    </div>
+    <div class="section-label">Faixas</div>
+    ${folder.musicas.length
+      ? `<div class="grouped-list">
+          ${folder.musicas.map((m, i) => {
+            const isPlaying = playingFolderId === folder.id && currentIndex === i;
+            return `
+              <div class="song-row ${isPlaying ? "active" : ""}">
+                <div class="song-index">${isPlaying ? "▶" : i + 1}</div>
+                <button type="button" class="song-tap" data-play="${i}">
+                  <div class="row-title">${esc(m.titulo || "Louvor " + (i + 1))}</div>
+                  <div class="row-sub">${esc(m.url)}</div>
+                </button>
+                <button type="button" class="song-more" data-more="${i}" aria-label="Opções">⋯</button>
+              </div>`;
+          }).join("")}
+        </div>`
+      : `<div class="grouped-list">
+          <div class="empty-state">
+            <div class="ico">♪</div>
+            <strong>Lista vazia</strong>
+            <div class="small">Toque em “＋ Adicionar” para incluir um louvor.</div>
+          </div>
+        </div>`}
+  `;
+
+  $("playAllBtn").onclick = () => playAt(folder.id, 0);
+  $("addSongBtn").onclick = () => promptAddSong(folder);
+  document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => playAt(folder.id, +b.dataset.play));
+  document.querySelectorAll("[data-more]").forEach(b => b.onclick = () => openSongMenu(folder, +b.dataset.more));
+}
+
+/* Eventos fixos */
+$("tabLibrary").onclick = () => { currentTab = "library"; render(); };
+$("tabSettings").onclick = () => { currentTab = "settings"; render(); };
+$("playBtn").onclick = () => {
+  const f = playingFolder();
+  if (f && currentIndex >= 0) playAt(f.id, currentIndex);
+};
+$("nextBtn").onclick = nextSong;
+$("miniInfoTap").onclick = () => {
+  if (playingFolderId) {
+    currentTab = "library";
+    selectedFolder = playingFolderId;
+    render();
+  }
+};
+</script>
+</body>
+</html>
