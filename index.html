@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0B0F0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Louvores">
@@ -12,105 +12,55 @@
 <title>Louvores</title>
 <style>
 :root{
-  --bg:#000000;
-  --surface:#1c1c1e;
-  --surface2:#2c2c2e;
-  --surface3:#3a3a3c;
-  --sep:rgba(255,255,255,0.12);
-  --text:#ffffff;
-  --muted:#8e8e93;
-  --accent:#30d158;
-  --accent-bg:rgba(48,209,88,0.14);
-  --danger:#ff453a;
-  --blur-bg:rgba(28,28,30,0.78);
+  --bg:#0B0F0D;
+  --surface:#141A17;
+  --surface2:#1E2722;
+  --surface3:#28342E;
+  --sep:rgba(255,255,255,0.07);
+  --text:#F5F7F6;
+  --muted:#8FA398;
+  --accent:#10B981;
+  --accent-bg:rgba(16,185,129,0.14);
+  --danger:#EF4444;
+  --blur-bg:rgba(20,26,23,0.82);
   --safe-top:env(safe-area-inset-top, 0px);
   --safe-bottom:env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;overscroll-behavior-y:none}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 button:disabled{opacity:.35;cursor:not-allowed}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 
-/* Login estilo iOS */
-.login{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  background:radial-gradient(circle at top,#14251c 0%,#000000 55%);
-}
-.login-card{
-  width:min(100%,390px);
-  text-align:center;
-}
-.app-icon{
-  width:72px;height:72px;margin:0 auto 18px;
-  border-radius:18px;
-  background:linear-gradient(145deg,#30d158,#148a3b);
-  display:grid;place-items:center;
-  font-size:34px;color:#000;
-  box-shadow:0 12px 35px rgba(48,209,88,0.28);
-}
-.login h1{font-size:28px;font-weight:700;letter-spacing:-0.4px;margin:0 0 6px}
-.login .subtitle{color:var(--muted);font-size:15px;margin-bottom:26px}
-.ios-group{
-  background:var(--surface);
-  border-radius:14px;
-  overflow:hidden;
-  margin-bottom:18px;
-  text-align:left;
-}
-.ios-input-row{
-  display:flex;
-  align-items:center;
-  padding:0 16px;
-  min-height:50px;
-}
-.ios-input-row + .ios-input-row{border-top:0.5px solid var(--sep)}
-.ios-input-row label{width:76px;font-size:15px;color:var(--text);flex-shrink:0}
-.ios-input-row input{
-  flex:1;min-width:0;border:0;background:transparent;
-  color:var(--text);font-size:16px;padding:12px 0;outline:none;
-}
-.ios-input-row input::placeholder{color:#636366}
-.btn-primary{
-  width:100%;min-height:50px;border-radius:14px;
-  background:var(--accent);color:#000;font-weight:650;font-size:17px;
-  transition:opacity .15s,transform .1s;
-}
-.btn-primary:active{opacity:.85;transform:scale(.985)}
-.error{color:var(--danger);font-size:13px;min-height:20px;margin-top:10px}
-
-/* Estrutura App iOS */
+/* Estrutura App iOS (sem Tab Bar inferior) */
 .app-shell{
   min-height:100vh;
   max-width:760px;
   margin:0 auto;
-  padding-bottom:calc(150px + var(--safe-bottom));
+  padding-bottom:calc(110px + var(--safe-bottom));
 }
 
 /* Barra superior translúcida */
 .navbar{
   position:sticky;top:0;z-index:20;
   padding:calc(10px + var(--safe-top)) 16px 10px;
-  background:rgba(0,0,0,0.72);
+  background:rgba(11,15,13,0.78);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border-bottom:0.5px solid rgba(255,255,255,0.08);
+  border-bottom:0.5px solid rgba(255,255,255,0.07);
 }
 .nav-btn{
   color:var(--accent);font-size:16px;font-weight:500;
   padding:6px 4px;display:inline-flex;align-items:center;gap:4px;
-  min-height:36px;
+  min-height:36px;min-width:44px;
 }
+.nav-btn.right{justify-content:flex-end}
 .nav-btn.danger{color:var(--danger)}
-.nav-title{font-size:17px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-title{font-size:17px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 
 /* Cabeçalho grande estilo iOS */
 .large-header{
@@ -127,10 +77,58 @@ button:disabled{opacity:.35;cursor:not-allowed}
   width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;
 }
 
+/* Barra de busca estilo iOS */
+.search-wrap{
+  padding:8px 16px 4px;
+}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);
+  border-radius:12px;
+  padding:0 12px;
+  min-height:40px;
+  border:0.5px solid rgba(255,255,255,0.06);
+}
+.search-ico{color:var(--muted);font-size:15px;flex-shrink:0}
+.search-box input{
+  flex:1;min-width:0;border:0;background:transparent;
+  color:var(--text);font-size:16px;padding:8px 0;outline:none;
+}
+.search-box input::placeholder{color:#5D7066}
+.search-clear{
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,0.18);color:#04150D;
+  font-size:13px;font-weight:700;display:grid;place-items:center;flex-shrink:0;
+}
+
+/* Inputs agrupados estilo iOS */
+.ios-group{
+  background:var(--surface);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:18px;
+  text-align:left;
+}
+.ios-input-row{
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  min-height:50px;
+}
+.ios-input-row + .ios-input-row{border-top:0.5px solid var(--sep)}
+.ios-input-row label{width:76px;font-size:15px;color:var(--text);flex-shrink:0}
+.ios-input-row input,
+.ios-input-row textarea{
+  flex:1;min-width:0;border:0;background:transparent;
+  color:var(--text);font-size:16px;padding:12px 0;outline:none;
+}
+.ios-input-row input::placeholder,
+.ios-input-row textarea::placeholder{color:#5D7066}
+
 /* Seções agrupadas (Inset Grouped List) */
 .section-label{
   font-size:12px;text-transform:uppercase;letter-spacing:0.6px;
-  color:var(--muted);padding:18px 20px 8px;
+  color:var(--muted);padding:14px 20px 8px;
 }
 .grouped-list{
   margin:0 16px;
@@ -151,14 +149,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .list-row + .list-row::before{
   content:"";position:absolute;top:0;right:0;left:60px;height:0.5px;background:var(--sep);
 }
-.list-row.no-icon + .list-row::before{left:16px}
 .row-icon{
   width:34px;height:34px;border-radius:9px;
   background:var(--accent-bg);color:var(--accent);
   display:grid;place-items:center;font-size:17px;flex-shrink:0;
 }
-.row-icon.gray{background:var(--surface2);color:var(--text)}
-.row-icon.red{background:rgba(255,69,58,0.16);color:var(--danger)}
 .row-body{flex:1;min-width:0}
 .row-title{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
@@ -182,7 +177,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   font-size:15px;font-weight:600;
   display:flex;align-items:center;justify-content:center;gap:8px;
 }
-.pill-action.primary{background:var(--accent);color:#000}
+.pill-action.primary{background:var(--accent);color:#04150D}
 .pill-action:active{opacity:.8}
 
 /* Linha de música */
@@ -190,7 +185,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   display:flex;align-items:center;gap:12px;
   padding:11px 14px;min-height:60px;position:relative;
 }
-.song-row.active{background:rgba(48,209,88,0.1)}
+.song-row.active{background:rgba(16,185,129,0.1)}
 .song-row + .song-row::before{
   content:"";position:absolute;top:0;right:0;left:54px;height:0.5px;background:var(--sep);
 }
@@ -198,7 +193,19 @@ button:disabled{opacity:.35;cursor:not-allowed}
   width:28px;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;
 }
 .song-row.active .song-index{color:var(--accent);font-weight:700}
+.song-thumb{
+  width:44px;height:44px;border-radius:8px;
+  background:linear-gradient(145deg,#1D3529,#101613);
+  color:var(--accent);display:grid;place-items:center;
+  font-size:18px;flex-shrink:0;overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.35);
+}
+.song-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .song-tap{flex:1;min-width:0;text-align:left;padding:2px 0}
+.source-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;color:var(--muted);margin-top:2px;
+}
 .song-play{
   width:38px;height:38px;border-radius:50%;
   background:var(--accent-bg);color:var(--accent);
@@ -206,7 +213,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   transition:transform .1s,background .15s;
 }
 .song-play svg{width:18px;height:18px;display:block}
-.song-play:active{transform:scale(.92);background:rgba(48,209,88,0.28)}
+.song-play:active{transform:scale(.92);background:rgba(16,185,129,0.28)}
 .song-more{
   width:34px;height:34px;border-radius:50%;
   display:grid;place-items:center;
@@ -214,16 +221,16 @@ button:disabled{opacity:.35;cursor:not-allowed}
 }
 .song-more:active{background:var(--surface2)}
 
-/* Mini Player Flutuante estilo Apple Music */
+/* Mini Player Flutuante estilo Apple Music / Spotify */
 .mini-player{
   position:fixed;left:12px;right:12px;
-  bottom:calc(68px + var(--safe-bottom));
+  bottom:calc(14px + var(--safe-bottom));
   max-width:736px;margin:0 auto;
   z-index:25;
-  background:rgba(36,36,38,0.88);
+  background:rgba(20,26,23,0.92);
   backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
-  border:0.5px solid rgba(255,255,255,0.14);
+  border:0.5px solid rgba(255,255,255,0.1);
   border-radius:16px;
   padding:10px 12px;
   display:flex;align-items:center;gap:12px;
@@ -231,10 +238,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
 }
 .mini-art{
   width:42px;height:42px;border-radius:10px;
-  background:linear-gradient(145deg,#30d158,#146e32);
-  color:#000;display:grid;place-items:center;font-size:19px;flex-shrink:0;
+  background:linear-gradient(145deg,#10B981,#047857);
+  color:#04150D;display:grid;place-items:center;font-size:19px;flex-shrink:0;
+  overflow:hidden;
 }
-.mini-info{flex:1;min-width:0}
+.mini-art img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-info{flex:1;min-width:0;cursor:pointer}
 .mini-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-btn{
@@ -244,68 +253,176 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .mini-btn svg{width:24px;height:24px;display:block}
 .mini-btn:active{background:rgba(255,255,255,0.12)}
 
-/* Tab Bar inferior estilo iOS */
-.tabbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:24;
-  background:rgba(18,18,20,0.85);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  border-top:0.5px solid var(--sep);
-  padding:6px 12px calc(8px + var(--safe-bottom));
-  display:flex;justify-content:space-around;
+/* =========================================================
+   PLAYER EM TELA CHEIA ESTILO SPOTIFY
+   ========================================================= */
+.sp-backdrop{
+  position:fixed;inset:0;z-index:45;
+  background:#0B0F0D;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  animation:spSlideUp .26s cubic-bezier(.22,1,.36,1);
 }
-.tab-item{
-  flex:1;max-width:140px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  color:var(--muted);font-size:11px;font-weight:500;padding:4px 0;
-}
-.tab-item .tab-ico{font-size:21px;line-height:1.1}
-.tab-item.active{color:var(--accent)}
+@keyframes spSlideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
-/* Bottom Sheet Modal estilo iOS */
-.sheet-backdrop{
-  position:fixed;inset:0;z-index:40;
-  background:rgba(0,0,0,0.58);
-  display:flex;align-items:flex-end;justify-content:center;
-  padding:12px;
-  padding-bottom:calc(12px + var(--safe-bottom));
+.sp-blur-bg{
+  position:absolute;inset:-40px;z-index:0;
+  background-size:cover;background-position:center;
+  background-color:#0F241B;
+  filter:blur(52px) saturate(1.3) brightness(0.45);
+  opacity:0.95;
+  pointer-events:none;
 }
-.sheet{
-  width:min(100%,520px);
-  background:#1c1c1e;
-  border-radius:20px;
-  padding:12px 16px 16px;
-  box-shadow:0 20px 60px rgba(0,0,0,0.7);
-  animation:slideUp .2s ease-out;
-}
-@keyframes slideUp{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
-.sheet-handle{
-  width:38px;height:5px;border-radius:999px;
-  background:rgba(255,255,255,0.22);margin:0 auto 12px;
-}
-.sheet-head{
-  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
-}
-.sheet-head h2{font-size:18px;font-weight:650;margin:0}
-.sheet-actions{
-  display:flex;flex-direction:column;gap:8px;margin-top:14px;
-}
-.sheet-btn{
-  width:100%;min-height:48px;border-radius:13px;
-  background:var(--surface2);color:var(--text);
-  font-size:16px;font-weight:550;
-}
-.sheet-btn.primary{background:var(--accent);color:#000;font-weight:650}
-.sheet-btn.danger{color:var(--danger)}
-.sheet-btn:active{opacity:.82}
-
-/* Modal de vídeo (Google Drive /preview) */
-.video-frame{
-  width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
+.sp-gradient{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.68) 62%, rgba(0,0,0,0.92) 100%);
+  pointer-events:none;
 }
 
-/* Tela cheia automática quando o celular é virado de lado (landscape) */
+.sp-content{
+  position:relative;z-index:2;
+  flex:1;display:flex;flex-direction:column;
+  max-width:520px;width:100%;margin:0 auto;
+  padding:calc(14px + var(--safe-top)) 22px calc(24px + var(--safe-bottom));
+  overflow-y:auto;
+}
+
+.sp-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:20px;
+}
+.sp-icon-btn{
+  width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,0.08);
+  flex-shrink:0;
+}
+.sp-icon-btn:active{background:rgba(255,255,255,0.18)}
+.sp-top-info{text-align:center;min-width:0;flex:1}
+.sp-top-label{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:rgba(255,255,255,0.65);font-weight:600}
+.sp-top-list{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+/* Capa / Vídeo central */
+.sp-media-box{
+  width:100%;
+  aspect-ratio:1/1;
+  max-height:46vh;
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#1d3d29,#0a0a0c);
+  box-shadow:0 22px 54px rgba(0,0,0,0.62);
+  display:grid;place-items:center;
+  margin:0 auto 24px;
+  position:relative;
+}
+.sp-media-box.is-video{
+  aspect-ratio:16/9;
+  background:#000;
+}
+.sp-media-box img,
+.sp-media-box video,
+.sp-media-box iframe{
+  width:100%;height:100%;border:0;display:block;
+}
+.sp-media-box img{object-fit:cover}
+.sp-media-box video{object-fit:contain;background:#000}
+.sp-fallback-art{
+  font-size:72px;color:var(--accent);opacity:0.9;
+}
+
+/* Título e badge */
+.sp-meta{margin-bottom:18px}
+.sp-title{
+  font-size:24px;font-weight:750;letter-spacing:-0.4px;
+  line-height:1.2;margin:0 0 6px;
+}
+.sp-sub-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  color:rgba(255,255,255,0.72);font-size:14px;
+}
+.sp-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(16,185,129,0.2);color:#34D399;
+  font-size:12px;font-weight:600;
+}
+
+/* Barra de progresso estilo Spotify */
+.sp-progress-wrap{margin-bottom:20px}
+.sp-range{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:5px;border-radius:999px;
+  background:rgba(255,255,255,0.22);
+  outline:none;cursor:pointer;
+}
+.sp-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:14px;height:14px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.45);
+}
+.sp-range::-moz-range-thumb{
+  width:14px;height:14px;border:0;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.45);
+}
+.sp-times{
+  display:flex;justify-content:space-between;
+  font-size:12px;color:rgba(255,255,255,0.65);
+  font-variant-numeric:tabular-nums;margin-top:6px;
+}
+
+/* Botões principais */
+.sp-controls{
+  display:flex;align-items:center;justify-content:center;gap:28px;
+  margin:4px 0 22px;
+}
+.sp-ctrl-btn{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+}
+.sp-ctrl-btn:active{transform:scale(.92)}
+.sp-play-circle{
+  width:72px;height:72px;border-radius:50%;
+  background:#fff;color:#000;
+  display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(0,0,0,0.4);
+}
+.sp-play-circle:active{transform:scale(.94)}
+
+/* Cartão de letra opcional */
+.sp-lyrics-card{
+  background:rgba(255,255,255,0.09);
+  border:0.5px solid rgba(255,255,255,0.12);
+  border-radius:16px;
+  padding:14px 16px;
+  margin-top:auto;
+}
+.sp-lyrics-head{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);
+  margin-bottom:6px;
+}
+.sp-lyrics-body{
+  font-size:15px;line-height:1.5;color:rgba(255,255,255,0.82);
+  white-space:pre-wrap;max-height:150px;overflow-y:auto;
+}
+
+/* Tela cheia automática ao virar o celular de lado (landscape) */
 @media (orientation: landscape) and (max-height: 600px) {
+  .sp-content{
+    max-width:none;padding:0;justify-content:center;
+  }
+  .sp-topbar,
+  .sp-meta,
+  .sp-progress-wrap,
+  .sp-controls,
+  .sp-lyrics-card{
+    display:none!important;
+  }
+  .sp-media-box,
+  .sp-media-box.is-video{
+    width:100vw;height:100vh;height:100dvh;max-height:none;
+    border-radius:0;margin:0;box-shadow:none;aspect-ratio:auto;
+  }
   .sheet-backdrop.has-video-sheet {
     padding: 0;
     background: #000;
@@ -337,6 +454,48 @@ button:disabled{opacity:.35;cursor:not-allowed}
     object-fit: contain;
   }
 }
+
+/* Bottom Sheet Modal estilo iOS */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:40;
+  background:rgba(0,0,0,0.58);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:12px;
+  padding-bottom:calc(12px + var(--safe-bottom));
+}
+.sheet{
+  width:min(100%,520px);
+  background:#141A17;
+  border-radius:20px;
+  padding:12px 16px 16px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
+  animation:slideUp .2s ease-out;
+}
+@keyframes slideUp{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.sheet-handle{
+  width:38px;height:5px;border-radius:999px;
+  background:rgba(255,255,255,0.22);margin:0 auto 12px;
+}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.sheet-head h2{font-size:18px;font-weight:650;margin:0}
+.sheet-actions{
+  display:flex;flex-direction:column;gap:8px;margin-top:14px;
+}
+.sheet-btn{
+  width:100%;min-height:48px;border-radius:13px;
+  background:var(--surface2);color:var(--text);
+  font-size:16px;font-weight:550;
+}
+.sheet-btn.primary{background:var(--accent);color:#04150D;font-weight:650}
+.sheet-btn.danger{color:var(--danger)}
+.sheet-btn:active{opacity:.82}
+
+.video-frame{
+  width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
+}
+
 .empty-state{
   text-align:center;padding:34px 20px;color:var(--muted);
 }
@@ -345,7 +504,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 .toast{
   position:fixed;top:calc(62px + var(--safe-top));left:50%;transform:translateX(-50%);
-  z-index:50;
+  z-index:60;
   background:rgba(44,44,46,0.96);
   border:0.5px solid rgba(255,255,255,0.16);
   color:#fff;padding:10px 16px;border-radius:999px;
@@ -363,7 +522,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   <header class="navbar">
     <button type="button" class="nav-btn" id="navLeftBtn"></button>
     <div class="nav-title" id="navTitle"></div>
-    <button type="button" class="nav-btn" id="navRightBtn"></button>
+    <button type="button" class="nav-btn right" id="navRightBtn"></button>
   </header>
 
   <!-- Conteúdo dinâmico das telas -->
@@ -371,7 +530,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
   <!-- Mini Player Flutuante -->
   <div id="miniPlayer" class="mini-player hidden">
-    <div class="mini-art">♫</div>
+    <div class="mini-art" id="miniArt">♫</div>
     <div class="mini-info" id="miniInfoTap">
       <div class="mini-title" id="nowTitle">Nenhum louvor</div>
       <div class="mini-sub" id="nowSubtitle">Selecione uma música</div>
@@ -387,19 +546,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
       </svg>
     </button>
   </div>
-
-  <!-- Tab Bar inferior -->
-  <nav class="tabbar" aria-label="Navegação principal">
-    <button type="button" class="tab-item active" id="tabLibrary">
-      <span class="tab-ico">♫</span>
-      <span>Listas</span>
-    </button>
-    <button type="button" class="tab-item" id="tabSettings">
-      <span class="tab-ico">⚙</span>
-      <span>Ajustes</span>
-    </button>
-  </nav>
 </main>
+
+<!-- Container do Player Tela Cheia estilo Spotify -->
+<div id="spotifyPlayerRoot"></div>
 
 <!-- Input oculto para importar dados.json -->
 <input type="file" id="importFileInput" accept="application/json,.json" class="hidden">
@@ -409,12 +559,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 <script>
 const STORAGE_KEY = "louvores_app_data_v1";
-const GH_CONFIG_KEY = "louvores_gh_config_v1";
-const GH_DEFAULT_CONFIG = {
-  repo: "MailsonCardoso/louvores_noemi",
-  branch: "main",
-  token: ""
-};
+const B2_PROXY_URL = "https://b2-louvores.dutrel-dutrel1.workers.dev";
 
 const $ = id => document.getElementById(id);
 
@@ -427,25 +572,11 @@ function esc(str) {
     .replace(/'/g, "&#39;");
 }
 
-function getGHConfig() {
-  try {
-    const raw = localStorage.getItem(GH_CONFIG_KEY);
-    if (raw) {
-      const cfg = JSON.parse(raw);
-      if (cfg && cfg.repo && cfg.token) {
-        return { repo: cfg.repo, branch: cfg.branch || "main", token: cfg.token };
-      }
-    }
-  } catch (_) {}
-  return null;
-}
-
-function utf8ToBase64(str) {
-  return btoa(unescape(encodeURIComponent(str)));
-}
-
-function base64ToUtf8(b64) {
-  return decodeURIComponent(escape(atob(String(b64 || "").replace(/\s/g, ""))));
+function formatTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
 function getVideoId(url) {
@@ -462,44 +593,56 @@ function getDriveId(url) {
   return m ? m[1] : null;
 }
 
+function isDirectVideoFile(url) {
+  const u = String(url || "").trim();
+  if (!u) return false;
+  if (/^b2:\/\//i.test(u)) return true;
+  if (/\.(mp4|m4v|webm|mov)(\?.*)?$/i.test(u)) return true;
+  return false;
+}
+
+function isExternalHttpUrl(url) {
+  return /^https?:\/\//i.test(String(url || "").trim());
+}
+
+function getSongCoverUrl(song) {
+  if (song?.capa && isExternalHttpUrl(song.capa)) return song.capa;
+  const vid = song?.videoId || getVideoId(song?.url || "");
+  if (vid) return `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
+  return null;
+}
+
+function getSourceLabel(song) {
+  const url = String(song?.url || "").trim();
+  if (/^b2:\/\//i.test(url) || (!isExternalHttpUrl(url) && isDirectVideoFile(url))) {
+    return "Vídeo • B2";
+  }
+  if (song?.driveId || getDriveId(url)) {
+    return "Google Drive";
+  }
+  if (song?.videoId || getVideoId(url)) {
+    return "YouTube";
+  }
+  if (isDirectVideoFile(url)) {
+    return "Vídeo direto";
+  }
+  return "Link externo";
+}
+
 function getWatchUrl(song) {
   if (song?.url && isExternalHttpUrl(song.url)) return song.url;
   if (song?.videoId) return `https://www.youtube.com/watch?v=${song.videoId}`;
   return String(song?.url || "");
 }
 
-function openDrivePlayer(song, driveId, folder, index) {
-  const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
-  openSheet(song.titulo || `Louvor ${index + 1}`, `
-    <iframe class="video-frame" src="${esc(previewUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
-    <div class="sheet-actions">
-      <button type="button" class="sheet-btn primary" id="driveNextBtn" ${index + 1 < folder.musicas.length ? "" : "disabled"}>⏭ Próximo louvor</button>
-    </div>
-  `);
-  const sheet = document.querySelector(".sheet");
-  const backdrop = $("sheetBackdrop");
-  sheet.classList.add("is-video-sheet");
-  backdrop.classList.add("has-video-sheet");
-  $("driveNextBtn").onclick = () => {
-    closeSheet();
-    nextSong();
-  };
-}
-
 let data = { pastas: [] };
 let selectedFolder = null;
 let playingFolderId = null;
 let currentIndex = -1;
-let currentTab = "library";
-let saveStatusText = "Salvo neste dispositivo";
+let folderSearchQuery = "";
+let songSearchQuery = "";
+let saveStatusText = "Sincronizando…";
 let toastTimer = null;
-let ghFileSha = null;
-
-/*
-  INTEGRAÇÃO COM BACKBLAZE B2 (via Cloudflare Worker para evitar bloqueio de CORS):
-  Defina a URL base do seu Worker em B2_PROXY_URL (ex.: "https://seu-worker.workers.dev").
-*/
-const B2_PROXY_URL = "https://b2-louvores.dutrel-dutrel1.workers.dev";
 
 async function getB2AuthorizedUrl(fileName) {
   const cleanName = String(fileName || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
@@ -516,45 +659,161 @@ async function getB2AuthorizedUrl(fileName) {
   return payload.url;
 }
 
-function isDirectVideoFile(url) {
-  const u = String(url || "").trim();
-  if (!u) return false;
-  if (/^b2:\/\//i.test(u)) return true;
-  if (/\.(mp4|m4v|webm|mov)(\?.*)?$/i.test(u)) return true;
-  return false;
+function closeSpotifyPlayer() {
+  $("spotifyPlayerRoot").innerHTML = "";
 }
 
-function isExternalHttpUrl(url) {
-  return /^https?:\/\//i.test(String(url || "").trim());
-}
+function openSpotifyPlayer(folder, index, options = {}) {
+  const song = folder?.musicas?.[index];
+  if (!song) return;
 
-function openNativeVideoPlayer(song, videoUrl, folder, index) {
-  openSheet(song.titulo || `Louvor ${index + 1}`, `
-    <video class="video-frame" id="nativeVideo" controls autoplay playsinline webkit-playsinline preload="auto" src="${esc(videoUrl)}"></video>
-    <div class="sheet-actions">
-      <button type="button" class="sheet-btn primary" id="nativeNextBtn" ${index + 1 < folder.musicas.length ? "" : "disabled"}>⏭ Próximo louvor</button>
+  const { nativeVideoUrl = null, driveId = null } = options;
+  const coverUrl = getSongCoverUrl(song);
+  const hasMediaFrame = Boolean(nativeVideoUrl || driveId);
+  const isFirst = index <= 0;
+  const isLast = index + 1 >= folder.musicas.length;
+  const sourceLabel = getSourceLabel(song);
+  const lyricsText = String(song.letra || "").trim();
+
+  let mediaHtml = "";
+  if (nativeVideoUrl) {
+    mediaHtml = `<video id="spNativeVideo" playsinline webkit-playsinline preload="auto" autoplay src="${esc(nativeVideoUrl)}"></video>`;
+  } else if (driveId) {
+    const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+    mediaHtml = `<iframe src="${esc(previewUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>`;
+  } else if (coverUrl) {
+    mediaHtml = `<img src="${esc(coverUrl)}" alt="${esc(song.titulo || "Capa")}">`;
+  } else {
+    mediaHtml = `<div class="sp-fallback-art">♫</div>`;
+  }
+
+  $("spotifyPlayerRoot").innerHTML = `
+    <div class="sp-backdrop" id="spBackdrop" role="dialog" aria-modal="true">
+      <div class="sp-blur-bg" style="${coverUrl ? `background-image:url('${esc(coverUrl)}')` : ""}"></div>
+      <div class="sp-gradient"></div>
+      <div class="sp-content">
+        <div class="sp-topbar">
+          <button type="button" class="sp-icon-btn" id="spCloseBtn" aria-label="Minimizar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sp-top-info">
+            <div class="sp-top-label">Tocando da lista</div>
+            <div class="sp-top-list">${esc(folder.nome)}</div>
+          </div>
+          <div style="width:40px;height:40px;flex-shrink:0" aria-hidden="true"></div>
+        </div>
+
+        <div class="sp-media-box ${hasMediaFrame ? "is-video" : ""}">
+          ${mediaHtml}
+        </div>
+
+        <div class="sp-meta">
+          <h2 class="sp-title">${esc(song.titulo || `Louvor ${index + 1}`)}</h2>
+          <div class="sp-sub-row">
+            <span>${esc(folder.nome)}</span>
+            <span class="sp-badge">${esc(sourceLabel)}</span>
+          </div>
+        </div>
+
+        ${nativeVideoUrl ? `
+          <div class="sp-progress-wrap">
+            <input type="range" id="spSeekBar" class="sp-range" min="0" max="100" value="0" step="0.1" aria-label="Progresso">
+            <div class="sp-times">
+              <span id="spCurrentTime">0:00</span>
+              <span id="spRemainingTime">-0:00</span>
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="sp-controls">
+          <button type="button" class="sp-ctrl-btn" id="spPrevBtn" ${isFirst ? "disabled" : ""} aria-label="Anterior">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.14v11.72a1 1 0 0 1-1.55.83l-8.5-5.86a1 1 0 0 1 0-1.66l8.5-5.86A1 1 0 0 1 19 6.14zM7 5a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1z"/></svg>
+          </button>
+          <button type="button" class="sp-play-circle" id="spPlayPauseBtn" aria-label="Play ou Pause">
+            <svg id="spPlayPauseIcon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              ${nativeVideoUrl
+                ? `<path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>`
+                : `<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>`}
+            </svg>
+          </button>
+          <button type="button" class="sp-ctrl-btn" id="spNextBtn" ${isLast ? "disabled" : ""} aria-label="Próximo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M5 6.14v11.72a1 1 0 0 0 1.55.83l8.5-5.86a1 1 0 0 0 0-1.66l-8.5-5.86A1 1 0 0 0 5 6.14zM17 5a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1z"/></svg>
+          </button>
+        </div>
+
+        ${lyricsText ? `
+          <div class="sp-lyrics-card">
+            <div class="sp-lyrics-head"><span>Letra</span></div>
+            <div class="sp-lyrics-body">${esc(lyricsText)}</div>
+          </div>
+        ` : ""}
+      </div>
     </div>
-  `);
-  const sheet = document.querySelector(".sheet");
-  const backdrop = $("sheetBackdrop");
-  sheet.classList.add("is-video-sheet");
-  backdrop.classList.add("has-video-sheet");
+  `;
 
-  const videoEl = $("nativeVideo");
-  videoEl.play().catch(() => {});
-  videoEl.onended = () => {
-    if (index + 1 < folder.musicas.length) {
-      closeSheet();
-      nextSong();
-    } else {
-      notify("Fim da lista.");
+  $("spCloseBtn").onclick = closeSpotifyPlayer;
+  $("spPrevBtn").onclick = () => prevSong();
+  $("spNextBtn").onclick = () => nextSong();
+
+  const videoEl = $("spNativeVideo");
+  const playPauseBtn = $("spPlayPauseBtn");
+  const playPauseIcon = $("spPlayPauseIcon");
+
+  if (videoEl) {
+    const seekBar = $("spSeekBar");
+    const curEl = $("spCurrentTime");
+    const remEl = $("spRemainingTime");
+
+    const syncIcon = () => {
+      if (!playPauseIcon) return;
+      playPauseIcon.innerHTML = videoEl.paused
+        ? `<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>`
+        : `<path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>`;
+    };
+
+    videoEl.play().catch(() => syncIcon());
+    videoEl.onplay = syncIcon;
+    videoEl.onpause = syncIcon;
+
+    videoEl.ontimeupdate = () => {
+      const dur = videoEl.duration || 0;
+      const cur = videoEl.currentTime || 0;
+      if (dur > 0 && seekBar) {
+        const pct = (cur / dur) * 100;
+        seekBar.value = pct;
+        seekBar.style.background = `linear-gradient(to right, #ffffff ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
+        if (curEl) curEl.textContent = formatTime(cur);
+        if (remEl) remEl.textContent = `-${formatTime(Math.max(0, dur - cur))}`;
+      }
+    };
+
+    if (seekBar) {
+      seekBar.oninput = () => {
+        const dur = videoEl.duration || 0;
+        if (dur > 0) {
+          videoEl.currentTime = (Number(seekBar.value) / 100) * dur;
+        }
+      };
     }
-  };
 
-  $("nativeNextBtn").onclick = () => {
-    closeSheet();
-    nextSong();
-  };
+    videoEl.onended = () => {
+      if (index + 1 < folder.musicas.length) {
+        nextSong();
+      } else {
+        notify("Fim da lista.");
+        syncIcon();
+      }
+    };
+
+    playPauseBtn.onclick = () => {
+      if (videoEl.paused) videoEl.play().catch(() => {});
+      else videoEl.pause();
+    };
+  } else {
+    playPauseBtn.onclick = () => {
+      playAt(folder.id, index);
+    };
+  }
 }
 
 function openUrlInBrave(targetUrl) {
@@ -586,10 +845,9 @@ function openUrlInBrave(targetUrl) {
 
 function saveLocal() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  saveStatusText = "Salvo neste dispositivo";
 }
 
-// Ler dados.json da nuvem via Cloudflare Worker (sem precisar de token no app)
+// Ler dados.json da nuvem via Cloudflare Worker (mesma rota do app original)
 async function lerDoGitHub() {
   const url = `${B2_PROXY_URL.replace(/\/+$/, "")}/dados?_t=${Date.now()}`;
   const res = await fetch(url);
@@ -604,7 +862,7 @@ async function lerDoGitHub() {
   return false;
 }
 
-// Gravar dados.json na nuvem via Cloudflare Worker (sem precisar de token no app)
+// Gravar dados.json na nuvem via Cloudflare Worker (mesma rota do app original)
 async function saveData() {
   saveLocal();
   saveStatusText = "Salvando na nuvem…";
@@ -643,11 +901,13 @@ async function loadData() {
 }
 
 function stopPlayer() {
+  closeSpotifyPlayer();
   playingFolderId = null;
   currentIndex = -1;
   $("miniPlayer").classList.add("hidden");
   $("nowTitle").textContent = "Nenhum louvor";
   $("nowSubtitle").textContent = "Selecione uma música";
+  $("miniArt").innerHTML = "♫";
 }
 
 function notify(msg) {
@@ -682,7 +942,7 @@ function openSheet(title, bodyHtml) {
         <div class="sheet-handle"></div>
         <div class="sheet-head">
           <h2>${esc(title)}</h2>
-          <button type="button" class="nav-btn" id="sheetCloseBtn">Fechar</button>
+          <button type="button" class="nav-btn right" id="sheetCloseBtn">Fechar</button>
         </div>
         ${bodyHtml}
       </div>
@@ -708,6 +968,23 @@ function confirmSheet(title, message, onConfirm, confirmLabel = "Confirmar") {
   };
 }
 
+function openLibraryMenu() {
+  openSheet("Opções da biblioteca", `
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn" id="menuExportJsonBtn">↓ Exportar dados.json (backup)</button>
+      <button type="button" class="sheet-btn" id="menuImportJsonBtn">↑ Importar dados.json</button>
+    </div>
+  `);
+  $("menuExportJsonBtn").onclick = () => {
+    closeSheet();
+    exportJson();
+  };
+  $("menuImportJsonBtn").onclick = () => {
+    closeSheet();
+    $("importFileInput").click();
+  };
+}
+
 function promptNewFolder() {
   openSheet("Nova lista", `
     <div class="ios-group">
@@ -727,6 +1004,7 @@ function promptNewFolder() {
     const f = { id: crypto.randomUUID(), nome, musicas: [] };
     data.pastas.push(f);
     selectedFolder = f.id;
+    songSearchQuery = "";
     closeSheet();
     saveData();
     render();
@@ -770,6 +1048,7 @@ function openFolderMenu(folder) {
         if (playingFolderId === folder.id) stopPlayer();
         data.pastas = data.pastas.filter(x => x.id !== folder.id);
         selectedFolder = null;
+        songSearchQuery = "";
         saveData();
         render();
       },
@@ -789,6 +1068,10 @@ function promptAddSong(folder) {
         <label for="songUrlInput">Link</label>
         <input id="songUrlInput" placeholder="arquivo.mp4 (B2), YouTube ou Drive">
       </div>
+      <div class="ios-input-row">
+        <label for="songCoverInput">Capa</label>
+        <input id="songCoverInput" placeholder="(Opcional) URL da imagem de capa">
+      </div>
     </div>
     <div class="sheet-actions">
       <button type="button" class="sheet-btn primary" id="addSongSaveBtn">Adicionar</button>
@@ -797,6 +1080,7 @@ function promptAddSong(folder) {
   setTimeout(() => $("songTitleInput")?.focus(), 40);
   $("addSongSaveBtn").onclick = () => {
     const url = $("songUrlInput").value.trim();
+    const capa = $("songCoverInput").value.trim() || null;
     const videoId = getVideoId(url);
     const driveId = getDriveId(url);
     const directVideo = isDirectVideoFile(url);
@@ -805,23 +1089,72 @@ function promptAddSong(folder) {
       return;
     }
     const titulo = $("songTitleInput").value.trim() || `Louvor ${folder.musicas.length + 1}`;
-    folder.musicas.push({ id: crypto.randomUUID(), titulo, url, videoId: videoId || null, driveId: driveId || null });
+    const songObj = { id: crypto.randomUUID(), titulo, url, videoId: videoId || null, driveId: driveId || null };
+    if (capa) songObj.capa = capa;
+    folder.musicas.push(songObj);
     closeSheet();
     saveData();
     render();
   };
 }
 
-function moveSong(folder, index, delta) {
-  const target = index + delta;
-  if (target < 0 || target >= folder.musicas.length) return;
-  [folder.musicas[index], folder.musicas[target]] = [folder.musicas[target], folder.musicas[index]];
-  if (playingFolderId === folder.id) {
-    if (currentIndex === index) currentIndex = target;
-    else if (currentIndex === target) currentIndex = index;
+function moveSongToIndex(folder, fromIndex, toIndex) {
+  const total = folder.musicas.length;
+  if (fromIndex < 0 || fromIndex >= total) return;
+  const clamped = Math.max(0, Math.min(total - 1, toIndex));
+  if (clamped === fromIndex) return;
+
+  const playingSongId = (playingFolderId === folder.id && currentIndex >= 0)
+    ? folder.musicas[currentIndex]?.id
+    : null;
+
+  const [item] = folder.musicas.splice(fromIndex, 1);
+  folder.musicas.splice(clamped, 0, item);
+
+  if (playingSongId) {
+    currentIndex = folder.musicas.findIndex(m => m.id === playingSongId);
   }
   saveData();
   render();
+  notify(`Movido para a posição ${clamped + 1}º`);
+}
+
+function moveSong(folder, index, delta) {
+  moveSongToIndex(folder, index, index + delta);
+}
+
+function promptMoveToPosition(folder, index) {
+  const song = folder.musicas[index];
+  if (!song) return;
+  const maxPos = folder.musicas.length;
+  openSheet("Mover para posição", `
+    <p class="muted small" style="margin:0 0 12px">Escolha a nova posição de <strong>${esc(song.titulo || `Louvor ${index + 1}`)}</strong> (1 até ${maxPos}).</p>
+    <div class="ios-group">
+      <div class="ios-input-row">
+        <label for="movePosInput">Posição</label>
+        <input id="movePosInput" type="number" min="1" max="${maxPos}" inputmode="numeric" value="${index + 1}">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn primary" id="movePosSaveBtn">Mover</button>
+    </div>
+  `);
+  setTimeout(() => {
+    const el = $("movePosInput");
+    if (el) {
+      el.focus();
+      el.select();
+    }
+  }, 40);
+  $("movePosSaveBtn").onclick = () => {
+    const raw = parseInt($("movePosInput").value, 10);
+    if (!Number.isFinite(raw) || raw < 1 || raw > maxPos) {
+      notify(`Digite um número entre 1 e ${maxPos}.`);
+      return;
+    }
+    closeSheet();
+    moveSongToIndex(folder, index, raw - 1);
+  };
 }
 
 function promptEditSong(folder, index) {
@@ -837,6 +1170,10 @@ function promptEditSong(folder, index) {
         <label for="editSongUrlInput">Link</label>
         <input id="editSongUrlInput" value="${esc(song.url || "")}" placeholder="arquivo.mp4 (B2), YouTube ou Drive">
       </div>
+      <div class="ios-input-row">
+        <label for="editSongCoverInput">Capa</label>
+        <input id="editSongCoverInput" value="${esc(song.capa || "")}" placeholder="(Opcional) URL da imagem de capa">
+      </div>
     </div>
     <div class="sheet-actions">
       <button type="button" class="sheet-btn primary" id="editSongSaveBtn">Salvar alterações</button>
@@ -845,6 +1182,7 @@ function promptEditSong(folder, index) {
   setTimeout(() => $("editSongTitleInput")?.focus(), 40);
   $("editSongSaveBtn").onclick = () => {
     const url = $("editSongUrlInput").value.trim();
+    const capa = $("editSongCoverInput").value.trim() || null;
     const videoId = getVideoId(url);
     const driveId = getDriveId(url);
     const directVideo = isDirectVideoFile(url);
@@ -857,6 +1195,9 @@ function promptEditSong(folder, index) {
     song.url = url;
     song.videoId = videoId || null;
     song.driveId = driveId || null;
+    if (capa) song.capa = capa;
+    else delete song.capa;
+
     if (playingFolderId === folder.id && currentIndex === index) {
       $("nowTitle").textContent = titulo;
     }
@@ -871,12 +1212,16 @@ function openSongMenu(folder, index) {
   const song = folder.musicas[index];
   if (!song) return;
   const isDrive = Boolean(song.driveId || getDriveId(song.url || ""));
+  const isDirect = isDirectVideoFile(song.url);
+  const playLabel = (isDrive || isDirect) ? "▶ Assistir no app" : "▶ Tocar no Brave";
   openSheet(song.titulo || `Louvor ${index + 1}`, `
     <div class="sheet-actions">
-      <button type="button" class="sheet-btn primary" id="songMenuPlayBtn">${isDrive ? "▶ Assistir no app" : "▶ Tocar no Brave"}</button>
-      <button type="button" class="sheet-btn" id="songMenuEditBtn">✎ Editar nome ou link</button>
+      <button type="button" class="sheet-btn primary" id="songMenuPlayBtn">${playLabel}</button>
+      <button type="button" class="sheet-btn" id="songMenuTopBtn" ${index === 0 ? "disabled" : ""}>⇈ Mover para o topo (1º)</button>
+      <button type="button" class="sheet-btn" id="songMenuPosBtn" ${folder.musicas.length <= 1 ? "disabled" : ""}>⇅ Mover para posição…</button>
       <button type="button" class="sheet-btn" id="songMenuUpBtn" ${index === 0 ? "disabled" : ""}>↑ Mover para cima</button>
       <button type="button" class="sheet-btn" id="songMenuDownBtn" ${index === folder.musicas.length - 1 ? "disabled" : ""}>↓ Mover para baixo</button>
+      <button type="button" class="sheet-btn" id="songMenuEditBtn">✎ Editar nome, link ou capa</button>
       <button type="button" class="sheet-btn danger" id="songMenuDelBtn">Excluir louvor</button>
     </div>
   `);
@@ -884,8 +1229,12 @@ function openSongMenu(folder, index) {
     closeSheet();
     playAt(folder.id, index);
   };
-  $("songMenuEditBtn").onclick = () => {
-    promptEditSong(folder, index);
+  $("songMenuTopBtn").onclick = () => {
+    closeSheet();
+    moveSongToIndex(folder, index, 0);
+  };
+  $("songMenuPosBtn").onclick = () => {
+    promptMoveToPosition(folder, index);
   };
   $("songMenuUpBtn").onclick = () => {
     closeSheet();
@@ -894,6 +1243,9 @@ function openSongMenu(folder, index) {
   $("songMenuDownBtn").onclick = () => {
     closeSheet();
     moveSong(folder, index, 1);
+  };
+  $("songMenuEditBtn").onclick = () => {
+    promptEditSong(folder, index);
   };
   $("songMenuDelBtn").onclick = () => {
     confirmSheet("Excluir louvor", `Remover "${song.titulo}" desta lista?`, () => {
@@ -915,6 +1267,8 @@ function selectSong(folderId, index) {
   const m = f.musicas[index];
   $("nowTitle").textContent = m.titulo || `Louvor ${index + 1}`;
   $("nowSubtitle").textContent = `${f.nome} • ${index + 1}/${f.musicas.length}`;
+  const coverUrl = getSongCoverUrl(m);
+  $("miniArt").innerHTML = coverUrl ? `<img src="${esc(coverUrl)}" alt="">` : "♫";
   $("miniPlayer").classList.remove("hidden");
   render();
 }
@@ -927,17 +1281,25 @@ function playAt(folderId, index) {
   const driveId = song.driveId || getDriveId(song.url || "");
   if (isDirectVideoFile(song.url)) {
     if (isExternalHttpUrl(song.url)) {
-      openNativeVideoPlayer(song, song.url, f, index);
+      openSpotifyPlayer(f, index, { nativeVideoUrl: song.url });
     } else {
       notify("Carregando vídeo do B2…");
       getB2AuthorizedUrl(song.url)
-        .then(signedUrl => openNativeVideoPlayer(song, signedUrl, f, index))
+        .then(signedUrl => openSpotifyPlayer(f, index, { nativeVideoUrl: signedUrl }))
         .catch(err => notify(`Erro B2: ${err?.message || "verifique CORS/chaves"}`));
     }
   } else if (driveId) {
-    openDrivePlayer(song, driveId, f, index);
+    openSpotifyPlayer(f, index, { driveId });
   } else {
     openUrlInBrave(getWatchUrl(song));
+  }
+}
+
+function prevSong() {
+  const f = playingFolder();
+  if (!f || !f.musicas.length) return;
+  if (currentIndex > 0) {
+    playAt(f.id, currentIndex - 1);
   }
 }
 
@@ -971,6 +1333,8 @@ $("importFileInput").addEventListener("change", async e => {
     if (!parsed || !Array.isArray(parsed.pastas)) throw new Error("Formato inválido");
     data = parsed;
     selectedFolder = null;
+    folderSearchQuery = "";
+    songSearchQuery = "";
     stopPlayer();
     await saveData();
     render();
@@ -980,137 +1344,57 @@ $("importFileInput").addEventListener("change", async e => {
   }
 });
 
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 /* Renderização das telas */
 function render() {
-  $("tabLibrary").classList.toggle("active", currentTab === "library");
-  $("tabSettings").classList.toggle("active", currentTab === "settings");
-
   const leftBtn = $("navLeftBtn");
   const rightBtn = $("navRightBtn");
   const navTitle = $("navTitle");
   leftBtn.className = "nav-btn";
-  rightBtn.className = "nav-btn";
-
-  if (currentTab === "settings") {
-    leftBtn.textContent = "";
-    leftBtn.onclick = null;
-    navTitle.textContent = "Ajustes";
-    rightBtn.textContent = "";
-    rightBtn.onclick = null;
-
-    $("viewRoot").innerHTML = `
-      <div class="large-header">
-        <h1>Ajustes</h1>
-        <div class="status-line"><span class="status-dot"></span><span id="syncStatusText">${esc(saveStatusText)}</span></div>
-      </div>
-
-      <div class="section-label">Banco de dados (dados.json)</div>
-      <div class="grouped-list">
-        <button type="button" class="list-row" id="exportJsonBtn">
-          <div class="row-icon">↓</div>
-          <div class="row-body">
-            <div class="row-title">Exportar dados.json</div>
-            <div class="row-sub">Baixar backup de todas as suas listas</div>
-          </div>
-          <div class="chevron">›</div>
-        </button>
-        <button type="button" class="list-row" id="importJsonBtn">
-          <div class="row-icon gray">↑</div>
-          <div class="row-body">
-            <div class="row-title">Importar dados.json</div>
-            <div class="row-sub">Restaurar ou carregar listas de um arquivo</div>
-          </div>
-          <div class="chevron">›</div>
-        </button>
-      </div>
-
-      <div class="section-label">Sincronização na nuvem (GitHub)</div>
-      <div class="grouped-list" style="padding:12px 16px">
-        <div class="ios-input-row" style="padding:0">
-          <label for="ghRepoInput" style="width:92px">Repo</label>
-          <input id="ghRepoInput" placeholder="usuario/repositorio" value="${esc(getGHConfig()?.repo || GH_DEFAULT_CONFIG.repo)}">
-        </div>
-        <div class="ios-input-row" style="padding:0">
-          <label for="ghBranchInput" style="width:92px">Branch</label>
-          <input id="ghBranchInput" placeholder="main" value="${esc(getGHConfig()?.branch || GH_DEFAULT_CONFIG.branch)}">
-        </div>
-        <div class="ios-input-row" style="padding:0">
-          <label for="ghTokenInput" style="width:92px">Token</label>
-          <input id="ghTokenInput" type="password" placeholder="ghp_..." value="${esc(getGHConfig()?.token || "")}">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
-          <button type="button" class="sheet-btn primary" id="ghSaveSyncBtn">Salvar e sincronizar agora</button>
-          <button type="button" class="sheet-btn" id="ghPushBtn">Enviar minhas listas para a nuvem</button>
-          <button type="button" class="sheet-btn" id="ghPullBtn">Baixar listas da nuvem</button>
-        </div>
-      </div>
-    `;
-
-    $("exportJsonBtn").onclick = exportJson;
-    $("importJsonBtn").onclick = () => $("importFileInput").click();
-
-    $("ghSaveSyncBtn").onclick = async () => {
-      const repo = $("ghRepoInput").value.trim();
-      const branch = $("ghBranchInput").value.trim() || "main";
-      const token = $("ghTokenInput").value.trim();
-      if (!repo || !token) {
-        notify("Preencha o repositório e o token do GitHub.");
-        return;
-      }
-      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ repo, branch, token }));
-      await saveData();
-      notify("Configuração salva e sincronizada!");
-    };
-
-    $("ghPushBtn").onclick = async () => {
-      if (!getGHConfig()) {
-        notify("Salve a configuração do GitHub primeiro.");
-        return;
-      }
-      await saveData();
-      notify("Enviado para a nuvem!");
-    };
-
-    $("ghPullBtn").onclick = async () => {
-      if (!getGHConfig()) {
-        notify("Salve a configuração do GitHub primeiro.");
-        return;
-      }
-      try {
-        const ok = await lerDoGitHub();
-        if (ok) {
-          saveStatusText = "Sincronizado no GitHub ✓";
-          render();
-          notify("Listas baixadas da nuvem!");
-        } else {
-          notify("dados.json ainda não existe no repositório.");
-        }
-      } catch (e) {
-        notify("Erro ao baixar do GitHub.");
-      }
-    };
-    return;
-  }
+  rightBtn.className = "nav-btn right";
 
   const folder = activeFolder();
 
   if (!folder) {
-    // Tela inicial: Minhas Listas
-    leftBtn.textContent = "";
-    leftBtn.onclick = null;
+    leftBtn.textContent = "⋯";
+    leftBtn.setAttribute("aria-label", "Backup e opções");
+    leftBtn.onclick = openLibraryMenu;
     navTitle.textContent = "";
     rightBtn.textContent = "＋ Nova";
     rightBtn.onclick = promptNewFolder;
+
+    const q = normalizeText(folderSearchQuery.trim());
+    const filteredFolders = q
+      ? data.pastas.filter(f =>
+          normalizeText(f.nome).includes(q) ||
+          (f.musicas || []).some(m => normalizeText(m.titulo).includes(q))
+        )
+      : data.pastas;
 
     $("viewRoot").innerHTML = `
       <div class="large-header">
         <h1>Louvores</h1>
         <div class="status-line"><span class="status-dot"></span><span id="syncStatusText">${esc(saveStatusText)}</span></div>
       </div>
-      <div class="section-label">Minhas listas</div>
-      ${data.pastas.length
+      ${data.pastas.length ? `
+        <div class="search-wrap">
+          <div class="search-box">
+            <span class="search-ico">⌕</span>
+            <input id="folderSearchInput" type="search" placeholder="Buscar lista ou louvor" value="${esc(folderSearchQuery)}">
+            ${folderSearchQuery ? `<button type="button" class="search-clear" id="clearFolderSearchBtn" aria-label="Limpar busca">×</button>` : ""}
+          </div>
+        </div>
+      ` : ""}
+      <div class="section-label">Minhas listas${q ? ` (${filteredFolders.length})` : ""}</div>
+      ${filteredFolders.length
         ? `<div class="grouped-list">
-            ${data.pastas.map(f => `
+            ${filteredFolders.map(f => `
               <button type="button" class="list-row" data-open-folder="${f.id}">
                 <div class="row-icon">♫</div>
                 <div class="row-body">
@@ -1122,28 +1406,58 @@ function render() {
           </div>`
         : `<div class="grouped-list">
             <div class="empty-state">
-              <div class="ico">♫</div>
-              <strong>Nenhuma lista ainda</strong>
-              <div class="small">Toque em “＋ Nova” para criar sua primeira playlist.</div>
+              <div class="ico">${q ? "⌕" : "♫"}</div>
+              <strong>${q ? "Nenhum resultado" : "Nenhuma lista ainda"}</strong>
+              <div class="small">${q ? "Tente outro termo na busca." : "Toque em “＋ Nova” para criar sua primeira playlist."}</div>
             </div>
           </div>`}
     `;
 
+    const searchInput = $("folderSearchInput");
+    if (searchInput) {
+      searchInput.oninput = e => {
+        const val = e.target.value;
+        const pos = e.target.selectionStart;
+        folderSearchQuery = val;
+        render();
+        const nextInput = $("folderSearchInput");
+        if (nextInput) {
+          nextInput.focus();
+          try { nextInput.setSelectionRange(pos, pos); } catch (_) {}
+        }
+      };
+    }
+    const clearBtn = $("clearFolderSearchBtn");
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        folderSearchQuery = "";
+        render();
+      };
+    }
     document.querySelectorAll("[data-open-folder]").forEach(b => {
       b.onclick = () => {
         selectedFolder = b.dataset.openFolder;
+        songSearchQuery = "";
         render();
       };
     });
     return;
   }
 
-  // Tela interna: Dentro de uma playlist
   leftBtn.textContent = "‹ Listas";
-  leftBtn.onclick = () => { selectedFolder = null; render(); };
+  leftBtn.onclick = () => {
+    selectedFolder = null;
+    songSearchQuery = "";
+    render();
+  };
   navTitle.textContent = folder.nome;
   rightBtn.textContent = "⋯";
   rightBtn.onclick = () => openFolderMenu(folder);
+
+  const sq = normalizeText(songSearchQuery.trim());
+  const indexedSongs = folder.musicas
+    .map((m, i) => ({ m, i }))
+    .filter(({ m }) => !sq || normalizeText(m.titulo).includes(sq));
 
   $("viewRoot").innerHTML = `
     <div class="playlist-hero">
@@ -1154,17 +1468,28 @@ function render() {
       <button type="button" class="pill-action primary" id="playAllBtn" ${folder.musicas.length ? "" : "disabled"}>▶ Tocar lista</button>
       <button type="button" class="pill-action" id="addSongBtn">＋ Adicionar</button>
     </div>
-    <div class="section-label">Faixas</div>
-    ${folder.musicas.length
+    ${folder.musicas.length ? `
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-ico">⌕</span>
+          <input id="songSearchInput" type="search" placeholder="Filtrar louvores nesta lista" value="${esc(songSearchQuery)}">
+          ${songSearchQuery ? `<button type="button" class="search-clear" id="clearSongSearchBtn" aria-label="Limpar busca">×</button>` : ""}
+        </div>
+      </div>
+    ` : ""}
+    <div class="section-label">Faixas${sq ? ` (${indexedSongs.length} de ${folder.musicas.length})` : ""}</div>
+    ${indexedSongs.length
       ? `<div class="grouped-list">
-          ${folder.musicas.map((m, i) => {
+          ${indexedSongs.map(({ m, i }) => {
             const isPlaying = playingFolderId === folder.id && currentIndex === i;
+            const thumbUrl = getSongCoverUrl(m);
             return `
               <div class="song-row ${isPlaying ? "active" : ""}">
                 <div class="song-index">${isPlaying ? "▶" : i + 1}</div>
+                <div class="song-thumb">${thumbUrl ? `<img src="${esc(thumbUrl)}" alt="">` : "♫"}</div>
                 <button type="button" class="song-tap" data-select="${i}">
                   <div class="row-title">${esc(m.titulo || "Louvor " + (i + 1))}</div>
-                  <div class="row-sub">${esc(m.url)}</div>
+                  <div class="source-tag">${esc(getSourceLabel(m))}</div>
                 </button>
                 <button type="button" class="song-play" data-play="${i}" aria-label="Tocar ${esc(m.titulo || "Louvor " + (i + 1))}">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1177,33 +1502,53 @@ function render() {
         </div>`
       : `<div class="grouped-list">
           <div class="empty-state">
-            <div class="ico">♪</div>
-            <strong>Lista vazia</strong>
-            <div class="small">Toque em “＋ Adicionar” para incluir um louvor.</div>
+            <div class="ico">${sq ? "⌕" : "♪"}</div>
+            <strong>${sq ? "Nenhum louvor encontrado" : "Lista vazia"}</strong>
+            <div class="small">${sq ? "Tente outro nome na busca." : "Toque em “＋ Adicionar” para incluir um louvor."}</div>
           </div>
         </div>`}
   `;
 
   $("playAllBtn").onclick = () => playAt(folder.id, 0);
   $("addSongBtn").onclick = () => promptAddSong(folder);
+
+  const songSearchInput = $("songSearchInput");
+  if (songSearchInput) {
+    songSearchInput.oninput = e => {
+      const val = e.target.value;
+      const pos = e.target.selectionStart;
+      songSearchQuery = val;
+      render();
+      const nextInput = $("songSearchInput");
+      if (nextInput) {
+        nextInput.focus();
+        try { nextInput.setSelectionRange(pos, pos); } catch (_) {}
+      }
+    };
+  }
+  const clearSongBtn = $("clearSongSearchBtn");
+  if (clearSongBtn) {
+    clearSongBtn.onclick = () => {
+      songSearchQuery = "";
+      render();
+    };
+  }
+
   document.querySelectorAll("[data-select]").forEach(b => b.onclick = () => selectSong(folder.id, +b.dataset.select));
   document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => playAt(folder.id, +b.dataset.play));
   document.querySelectorAll("[data-more]").forEach(b => b.onclick = () => openSongMenu(folder, +b.dataset.more));
 }
 
 /* Eventos fixos */
-$("tabLibrary").onclick = () => { currentTab = "library"; render(); };
-$("tabSettings").onclick = () => { currentTab = "settings"; render(); };
 $("playBtn").onclick = () => {
   const f = playingFolder();
   if (f && currentIndex >= 0) playAt(f.id, currentIndex);
 };
 $("nextBtn").onclick = nextSong;
 $("miniInfoTap").onclick = () => {
-  if (playingFolderId) {
-    currentTab = "library";
-    selectedFolder = playingFolderId;
-    render();
+  const f = playingFolder();
+  if (f && currentIndex >= 0) {
+    playAt(f.id, currentIndex);
   }
 };
 
@@ -1216,19 +1561,15 @@ $("miniInfoTap").onclick = () => {
     canvas.height = size;
     const ctx = canvas.getContext("2d");
 
-    // Fundo com gradiente verde (sem cantos transparentes para o iOS arredondar nativamente)
     const grad = ctx.createLinearGradient(0, 0, size, size);
     grad.addColorStop(0, "#30d158");
     grad.addColorStop(1, "#148a3b");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
 
-    // Nota musical centralizada
     ctx.fillStyle = "#000000";
-    // Hastes
     ctx.fillRect(65, 48, 11, 68);
     ctx.fillRect(115, 37, 11, 68);
-    // Barra superior inclinada
     ctx.beginPath();
     ctx.moveTo(65, 48);
     ctx.lineTo(126, 34);
@@ -1236,7 +1577,6 @@ $("miniInfoTap").onclick = () => {
     ctx.lineTo(65, 65);
     ctx.closePath();
     ctx.fill();
-    // Cabeças das notas
     ctx.beginPath();
     ctx.ellipse(58, 118, 18, 14, -0.32, 0, Math.PI * 2);
     ctx.fill();
