@@ -5,22 +5,6 @@
       "nome": "PlayList Louvores",
       "musicas": [
         {
-          "id": "59f4baaa-e989-4562-af88-5d40e78282ec",
-          "titulo": "Eu Confio Em Ti - DUDU Santos",
-          "url": "https://ia903207.us.archive.org/35/items/eu-confio-em-ti-duda-santos/EU-CONFIO-EM-TI-DUDA-SANTOS.mp4",
-          "videoId": null,
-          "driveId": null,
-          "capa": "https://imgs.search.brave.com/v0Tle2eiWjBwDV3mm0Xii0GON2IYXkqUz5_VGJq3VzQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pczEt/c3NsLm16c3RhdGlj/LmNvbS9pbWFnZS90/aHVtYi9WaWRlbzIx/MS92NC80My8zNC82/My80MzM0NjNiMi04/NWVmLWJiYTAtMDc2/NS00OGY2OGRmYjMx/ODYvSm9iMjY3N2Rj/ZjEtMzUxMy00NmNh/LTk3ZDMtNTcyNjAw/ZDI4NGRlLTE5MTkx/NTUyNi1QcmV2aWV3/SW1hZ2VfcHJldmll/d19pbWFnZV83MDAw/X3ZpZGVvX3Nkci1U/aW1lMTc0NjU3NDAy/Njk1NC5wbmcvMzg0/MHgxNjM0bXYuanBn"
-        },
-        {
-          "id": "4b8d9cc9-8263-41e3-8585-2384d95878e2",
-          "titulo": "Oh quão Lindo esse nome é - Ana Nobréga",
-          "url": "https://ia600509.us.archive.org/10/items/oh-quao-lindo-esse-nome-e-cia-ana-nobrega/Oh-qu%C3%A3o-lindo-esse-nome-%C3%A9-Cia-Ana-Nobr%C3%A9ga.mp4",
-          "videoId": null,
-          "driveId": null,
-          "capa": "https://imgs.search.brave.com/dVTGJBQnFL6AxaezqR5196iVd2EM9TFOGT06OFOormM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ibG9n/Z2VyLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9pbWcvYi9SMjl2/WjJ4bC9BVnZYc0Vp/djdpbEl6bUNyZ081/ZEdnNEVGbWx0bVpl/S3NLVWkxSlpyMEd3/YU1DM0tLbWpsWkJM/dVNpSHNQSkN6ajJ3/S3NYVDd3V2NSRER6/dWt2TU91MzM4aS1L/UFRRNGNkTWJNaTFY/dEVVb1NKbWhRd3Aw/M0VaMG9VV1VfYmRP/dlRLVkt4SW9JckNE/RklIa3d6bncxSXFt/dW1UYml2RTBkajNZ/M1BZeEM5SzdKVzlV/bC1FSlBGcDhzNDM4/R3cweWNsamMtL3M5/MjQtcncvQ2FwdHVy/YSUyMGRlJTIwVGVs/YSUyMDIwMjQtMDgt/MzAlMjBhJUNDJTgw/cyUyMDIwLjI0LjEy/LnBuZw"
-        },
-        {
           "id": "cc5be652-6eeb-4a24-8c75-b7616ee3898b",
           "titulo": "Com Muito Louvor - Cassiane",
           "url": "https://ia601501.us.archive.org/13/items/cassiane-e-bruna-karla-com-muito-louvor/Cassiane-e-Bruna-Karla-Com-Muito-Louvor.mp4",
@@ -83,6 +67,30 @@
           "videoId": null,
           "driveId": null,
           "capa": "https://imgs.search.brave.com/lyVxqvtYN1kPwAkcYuKBMOgi2ln6YXaBAxZPWAq4Duw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tdWx0/aXRyYWNrcy5ibG9i/LmNvcmUud2luZG93/cy5uZXQvcHVibGlj/L2ltYWdlcy9hbGJ1/bXMvMjg0LzEwMTgz/LmpwZw"
+        },
+        {
+          "id": "4b8d9cc9-8263-41e3-8585-2384d95878e2",
+          "titulo": "Oh quão Lindo esse nome é - Ana Nobréga",
+          "url": "https://ia600509.us.archive.org/10/items/oh-quao-lindo-esse-nome-e-cia-ana-nobrega/Oh-qu%C3%A3o-lindo-esse-nome-%C3%A9-Cia-Ana-Nobr%C3%A9ga.mp4",
+          "videoId": null,
+          "driveId": null,
+          "capa": "https://imgs.search.brave.com/dVTGJBQnFL6AxaezqR5196iVd2EM9TFOGT06OFOormM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ibG9n/Z2VyLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9pbWcvYi9SMjl2/WjJ4bC9BVnZYc0Vp/djdpbEl6bUNyZ081/ZEdnNEVGbWx0bVpl/S3NLVWkxSlpyMEd3/YU1DM0tLbWpsWkJM/dVNpSHNQSkN6ajJ3/S3NYVDd3V2NSRER6/dWt2TU91MzM4aS1L/UFRRNGNkTWJNaTFY/dEVVb1NKbWhRd3Aw/M0VaMG9VV1VfYmRP/dlRLVkt4SW9JckNE/RklIa3d6bncxSXFt/dW1UYml2RTBkajNZ/M1BZeEM5SzdKVzlV/bC1FSlBGcDhzNDM4/R3cweWNsamMtL3M5/MjQtcncvQ2FwdHVy/YSUyMGRlJTIwVGVs/YSUyMDIwMjQtMDgt/MzAlMjBhJUNDJTgw/cyUyMDIwLjI0LjEy/LnBuZw"
+        },
+        {
+          "id": "59f4baaa-e989-4562-af88-5d40e78282ec",
+          "titulo": "Eu Confio Em Ti - DUDU Santos",
+          "url": "https://ia903207.us.archive.org/35/items/eu-confio-em-ti-duda-santos/EU-CONFIO-EM-TI-DUDA-SANTOS.mp4",
+          "videoId": null,
+          "driveId": null,
+          "capa": "https://imgs.search.brave.com/v0Tle2eiWjBwDV3mm0Xii0GON2IYXkqUz5_VGJq3VzQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pczEt/c3NsLm16c3RhdGlj/LmNvbS9pbWFnZS90/aHVtYi9WaWRlbzIx/MS92NC80My8zNC82/My80MzM0NjNiMi04/NWVmLWJiYTAtMDc2/NS00OGY2OGRmYjMx/ODYvSm9iMjY3N2Rj/ZjEtMzUxMy00NmNh/LTk3ZDMtNTcyNjAw/ZDI4NGRlLTE5MTkx/NTUyNi1QcmV2aWV3/SW1hZ2VfcHJldmll/d19pbWFnZV83MDAw/X3ZpZGVvX3Nkci1U/aW1lMTc0NjU3NDAy/Njk1NC5wbmcvMzg0/MHgxNjM0bXYuanBn"
+        },
+        {
+          "id": "93d9bf31-bff9-433c-bbda-d2a5e9d80424",
+          "titulo": "Começo, Meio e Fim / Mais Perto Quero Estar - Julia Vitoria",
+          "url": "https://ia600108.us.archive.org/28/items/julia-vitoria-comeco-meio-e-fim-mais-perto-quero-estar/Julia-Vitoria-Come%C3%A7o-Meio-e-Fim-Mais-Perto-Quero-Estar.mp4",
+          "videoId": null,
+          "driveId": null,
+          "capa": "https://imgs.search.brave.com/LwCgf4SSUMMdEDN9X_kizQvsCeWSu8wqJYEB__WVTvg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnl0/aW1nLmNvbS92aS9S/ZFBMZ0VsWURMZy9t/YXhyZXNkZWZhdWx0/LmpwZw"
         }
       ]
     }
