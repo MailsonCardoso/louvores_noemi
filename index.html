@@ -643,10 +643,16 @@ let folderSearchQuery = "";
 let songSearchQuery = "";
 let saveStatusText = "Sincronizando…";
 let toastTimer = null;
+const b2UrlCache = new Map();
 
 async function getB2AuthorizedUrl(fileName) {
   const cleanName = String(fileName || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
   if (!cleanName) throw new Error("Nome do arquivo B2 inválido.");
+
+  const cached = b2UrlCache.get(cleanName);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.url;
+  }
 
   const endpoint = `${B2_PROXY_URL.replace(/\/+$/, "")}/b2-url?file=${encodeURIComponent(cleanName)}`;
   const res = await fetch(endpoint);
@@ -656,11 +662,76 @@ async function getB2AuthorizedUrl(fileName) {
     throw new Error(`Proxy B2: ${detalhe}`);
   }
   if (!payload || !payload.url) throw new Error(payload?.error || "URL do vídeo não retornada.");
+
+  // Guarda em cache por 12 horas (o token do B2 vale 24h)
+  b2UrlCache.set(cleanName, { url: payload.url, expiresAt: Date.now() + 12 * 60 * 60 * 1000 });
   return payload.url;
+}
+
+function preloadNextB2Url(folder, currentIdx) {
+  const next = folder?.musicas?.[currentIdx + 1];
+  if (!next || !isDirectVideoFile(next.url) || isExternalHttpUrl(next.url)) return;
+  getB2AuthorizedUrl(next.url).catch(() => {});
 }
 
 function closeSpotifyPlayer() {
   $("spotifyPlayerRoot").innerHTML = "";
+}
+
+function bindSpotifyVideoControls(videoEl, folder, index) {
+  const playPauseBtn = $("spPlayPauseBtn");
+  const playPauseIcon = $("spPlayPauseIcon");
+  const seekBar = $("spSeekBar");
+  const curEl = $("spCurrentTime");
+  const remEl = $("spRemainingTime");
+
+  const syncIcon = () => {
+    if (!playPauseIcon) return;
+    playPauseIcon.innerHTML = videoEl.paused
+      ? `<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>`
+      : `<path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>`;
+  };
+
+  videoEl.play().catch(() => syncIcon());
+  videoEl.onplay = syncIcon;
+  videoEl.onpause = syncIcon;
+
+  videoEl.ontimeupdate = () => {
+    const dur = videoEl.duration || 0;
+    const cur = videoEl.currentTime || 0;
+    if (dur > 0 && seekBar) {
+      const pct = (cur / dur) * 100;
+      seekBar.value = pct;
+      seekBar.style.background = `linear-gradient(to right, #ffffff ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
+      if (curEl) curEl.textContent = formatTime(cur);
+      if (remEl) remEl.textContent = `-${formatTime(Math.max(0, dur - cur))}`;
+    }
+  };
+
+  if (seekBar) {
+    seekBar.oninput = () => {
+      const dur = videoEl.duration || 0;
+      if (dur > 0) {
+        videoEl.currentTime = (Number(seekBar.value) / 100) * dur;
+      }
+    };
+  }
+
+  videoEl.onended = () => {
+    if (index + 1 < folder.musicas.length) {
+      nextSong();
+    } else {
+      notify("Fim da lista.");
+      syncIcon();
+    }
+  };
+
+  if (playPauseBtn) {
+    playPauseBtn.onclick = () => {
+      if (videoEl.paused) videoEl.play().catch(() => {});
+      else videoEl.pause();
+    };
+  }
 }
 
 function openSpotifyPlayer(folder, index, options = {}) {
@@ -674,6 +745,51 @@ function openSpotifyPlayer(folder, index, options = {}) {
   const isLast = index + 1 >= folder.musicas.length;
   const sourceLabel = getSourceLabel(song);
   const lyricsText = String(song.letra || "").trim();
+
+  // Pré-carrega o próximo louvor do B2 em segundo plano
+  preloadNextB2Url(folder, index);
+
+  // Reaproveita o mesmo <video> se já estiver aberto (mantém autoplay no iOS/Safari)
+  const existingVideo = $("spNativeVideo");
+  const existingBackdrop = $("spBackdrop");
+  if (nativeVideoUrl && existingVideo && existingBackdrop) {
+    const blurBg = existingBackdrop.querySelector(".sp-blur-bg");
+    if (blurBg) blurBg.style.backgroundImage = coverUrl ? `url('${coverUrl}')` : "";
+
+    const topList = existingBackdrop.querySelector(".sp-top-list");
+    if (topList) topList.textContent = folder.nome;
+
+    const titleEl = existingBackdrop.querySelector(".sp-title");
+    if (titleEl) titleEl.textContent = song.titulo || `Louvor ${index + 1}`;
+
+    const subRow = existingBackdrop.querySelector(".sp-sub-row");
+    if (subRow) subRow.innerHTML = `<span>${esc(folder.nome)}</span><span class="sp-badge">${esc(sourceLabel)}</span>`;
+
+    const seekBar = $("spSeekBar");
+    if (seekBar) {
+      seekBar.value = 0;
+      seekBar.style.background = "rgba(255,255,255,0.22)";
+    }
+    const curEl = $("spCurrentTime");
+    const remEl = $("spRemainingTime");
+    if (curEl) curEl.textContent = "0:00";
+    if (remEl) remEl.textContent = "-0:00";
+
+    const prevBtn = $("spPrevBtn");
+    const nextBtn = $("spNextBtn");
+    if (prevBtn) {
+      prevBtn.disabled = isFirst;
+      prevBtn.onclick = () => prevSong();
+    }
+    if (nextBtn) {
+      nextBtn.disabled = isLast;
+      nextBtn.onclick = () => nextSong();
+    }
+
+    existingVideo.src = nativeVideoUrl;
+    bindSpotifyVideoControls(existingVideo, folder, index);
+    return;
+  }
 
   let mediaHtml = "";
   if (nativeVideoUrl) {
@@ -757,58 +873,9 @@ function openSpotifyPlayer(folder, index, options = {}) {
 
   const videoEl = $("spNativeVideo");
   const playPauseBtn = $("spPlayPauseBtn");
-  const playPauseIcon = $("spPlayPauseIcon");
 
   if (videoEl) {
-    const seekBar = $("spSeekBar");
-    const curEl = $("spCurrentTime");
-    const remEl = $("spRemainingTime");
-
-    const syncIcon = () => {
-      if (!playPauseIcon) return;
-      playPauseIcon.innerHTML = videoEl.paused
-        ? `<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>`
-        : `<path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>`;
-    };
-
-    videoEl.play().catch(() => syncIcon());
-    videoEl.onplay = syncIcon;
-    videoEl.onpause = syncIcon;
-
-    videoEl.ontimeupdate = () => {
-      const dur = videoEl.duration || 0;
-      const cur = videoEl.currentTime || 0;
-      if (dur > 0 && seekBar) {
-        const pct = (cur / dur) * 100;
-        seekBar.value = pct;
-        seekBar.style.background = `linear-gradient(to right, #ffffff ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
-        if (curEl) curEl.textContent = formatTime(cur);
-        if (remEl) remEl.textContent = `-${formatTime(Math.max(0, dur - cur))}`;
-      }
-    };
-
-    if (seekBar) {
-      seekBar.oninput = () => {
-        const dur = videoEl.duration || 0;
-        if (dur > 0) {
-          videoEl.currentTime = (Number(seekBar.value) / 100) * dur;
-        }
-      };
-    }
-
-    videoEl.onended = () => {
-      if (index + 1 < folder.musicas.length) {
-        nextSong();
-      } else {
-        notify("Fim da lista.");
-        syncIcon();
-      }
-    };
-
-    playPauseBtn.onclick = () => {
-      if (videoEl.paused) videoEl.play().catch(() => {});
-      else videoEl.pause();
-    };
+    bindSpotifyVideoControls(videoEl, folder, index);
   } else {
     playPauseBtn.onclick = () => {
       playAt(folder.id, index);
