@@ -35,7 +35,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 
-/* Estrutura App iOS (sem Tab Bar inferior) */
+/* Estrutura App iOS */
 .app-shell{
   min-height:100vh;
   max-width:760px;
@@ -232,37 +232,36 @@ button:disabled{opacity:.35;cursor:not-allowed}
   -webkit-backdrop-filter:blur(24px);
   border:0.5px solid rgba(255,255,255,0.1);
   border-radius:16px;
-  padding:10px 12px;
-  display:flex;align-items:center;gap:12px;
+  padding:10px 10px 10px 12px;
+  display:flex;align-items:center;gap:6px;
   box-shadow:0 12px 36px rgba(0,0,0,0.55);
 }
 .mini-art{
   width:42px;height:42px;border-radius:10px;
   background:linear-gradient(145deg,#10B981,#047857);
   color:#04150D;display:grid;place-items:center;font-size:19px;flex-shrink:0;
-  overflow:hidden;
+  overflow:hidden;margin-right:4px;
 }
 .mini-art img{width:100%;height:100%;object-fit:cover;display:block}
 .mini-info{flex:1;min-width:0;cursor:pointer}
 .mini-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-btn{
-  width:44px;height:44px;border-radius:50%;
+  width:40px;height:40px;border-radius:50%;
   display:grid;place-items:center;color:var(--text);font-size:20px;flex-shrink:0;
 }
-.mini-btn svg{width:24px;height:24px;display:block}
+.mini-btn svg{width:23px;height:23px;display:block}
 .mini-btn:active{background:rgba(255,255,255,0.12)}
 
-/* Player em Tela Cheia estilo Spotify */
+/* =========================================================
+   PLAYER EM TELA CHEIA ESTILO SPOTIFY
+   ========================================================= */
 .sp-backdrop{
   position:fixed;inset:0;z-index:45;
   background:#0B0F0D;
   display:flex;flex-direction:column;
   overflow:hidden;
   animation:spSlideUp .26s cubic-bezier(.22,1,.36,1);
-}
-.sp-backdrop.is-minimized{
-  display:none!important;
 }
 @keyframes spSlideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
@@ -348,7 +347,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   font-size:12px;font-weight:600;
 }
 
-/* Barra de progresso estilo Spotify */
+/* Barra de progresso estilo Spotify (fora do vídeo) */
 .sp-progress-wrap{margin-bottom:20px}
 .sp-range{
   -webkit-appearance:none;appearance:none;
@@ -373,12 +372,17 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 /* Botões principais */
 .sp-controls{
-  display:flex;align-items:center;justify-content:center;gap:28px;
+  display:flex;align-items:center;justify-content:center;gap:22px;
   margin:4px 0 22px;
 }
 .sp-ctrl-btn{
-  width:52px;height:52px;border-radius:50%;
+  width:50px;height:50px;border-radius:50%;
   display:grid;place-items:center;color:#fff;
+  transition:color .15s,background .15s,transform .1s;
+}
+.sp-ctrl-btn.is-active{
+  color:var(--accent);
+  background:rgba(16,185,129,0.16);
 }
 .sp-ctrl-btn:active{transform:scale(.92)}
 .sp-play-circle{
@@ -409,17 +413,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 /* Tela cheia automática ao virar o celular de lado (landscape) */
 @media (orientation: landscape) and (max-height: 600px) {
-  .sp-backdrop{
-    background:#000;
-  }
   .sp-content{
-    max-width:none;
-    width:100%;
-    height:100%;
-    padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
+    max-width:none;padding:0;justify-content:center;
   }
   .sp-topbar,
   .sp-meta,
@@ -430,25 +425,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
   }
   .sp-media-box,
   .sp-media-box.is-video{
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    max-height:none;
-    border-radius:0;
-    margin:0;
-    box-shadow:none;
-    aspect-ratio:auto;
-    background:#000;
-    padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-  }
-  .sp-media-box video,
-  .sp-media-box iframe{
-    width:100%;
-    height:100%;
-    max-width:100%;
-    max-height:100%;
-    object-fit:contain;
+    width:100vw;height:100vh;height:100dvh;max-height:none;
+    border-radius:0;margin:0;box-shadow:none;aspect-ratio:auto;
   }
   .sheet-backdrop.has-video-sheet {
     padding: 0;
@@ -456,8 +434,9 @@ button:disabled{opacity:.35;cursor:not-allowed}
     align-items: stretch;
   }
   .sheet.is-video-sheet {
-    width: 100%;
+    width: 100vw;
     max-width: none;
+    height: 100vh;
     height: 100dvh;
     border-radius: 0;
     padding: 0;
@@ -571,10 +550,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
         <path d="M5 6.14v11.72a1 1 0 0 0 1.55.83l8.5-5.86a1 1 0 0 0 0-1.66l-8.5-5.86A1 1 0 0 0 5 6.14zM17 5a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1z"/>
       </svg>
     </button>
-    <button type="button" class="mini-btn" id="stopBtn" title="Parar e fechar" aria-label="Parar e fechar">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <rect x="8.5" y="8.5" width="7" height="7" rx="1.2" fill="currentColor"/>
+    <button type="button" class="mini-btn" id="stopBtn" title="Parar" aria-label="Parar reprodução">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <rect x="8.8" y="8.8" width="6.4" height="6.4" rx="1.4" fill="currentColor" stroke="none"/>
       </svg>
     </button>
   </div>
@@ -675,9 +654,22 @@ let folderSearchQuery = "";
 let songSearchQuery = "";
 let saveStatusText = "Sincronizando…";
 let toastTimer = null;
+let isRepeatOne = false;
 
 // Cache de URLs assinadas do Backblaze B2 para troca instantânea e autoplay contínuo
 const b2UrlCache = new Map();
+
+function repeatIconSvg(active) {
+  return `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="17 1 21 5 17 9"></polyline>
+      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+      <polyline points="7 23 3 19 7 15"></polyline>
+      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+      ${active ? `<text x="12" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">1</text>` : ""}
+    </svg>
+  `;
+}
 
 async function getB2AuthorizedUrl(fileName) {
   const cleanName = String(fileName || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
@@ -697,8 +689,8 @@ async function getB2AuthorizedUrl(fileName) {
   }
   if (!payload || !payload.url) throw new Error(payload?.error || "URL do vídeo não retornada.");
 
-  // Guarda em cache por 6 horas (o token do Worker vale 24h)
-  b2UrlCache.set(cleanName, { url: payload.url, expiresAt: Date.now() + 6 * 3600 * 1000 });
+  // Cache válido por 12 horas (a assinatura do Worker dura 24h)
+  b2UrlCache.set(cleanName, { url: payload.url, expiresAt: Date.now() + 12 * 60 * 60 * 1000 });
   return payload.url;
 }
 
@@ -711,23 +703,79 @@ function preloadNextB2Url(folder, index) {
 }
 
 function closeSpotifyPlayer() {
-  const backdrop = $("spBackdrop");
-  if (backdrop) {
-    backdrop.classList.add("is-minimized");
-  }
-}
-
-function destroySpotifyPlayer() {
   $("spotifyPlayerRoot").innerHTML = "";
 }
 
-function showSpotifyPlayer() {
-  const backdrop = $("spBackdrop");
-  if (backdrop) {
-    backdrop.classList.remove("is-minimized");
-    return true;
+function attachVideoHandlers(videoEl, folder, index, playPauseIcon) {
+  const seekBar = $("spSeekBar");
+  const curEl = $("spCurrentTime");
+  const remEl = $("spRemainingTime");
+  const playPauseBtn = $("spPlayPauseBtn");
+
+  const syncIcon = () => {
+    if (!playPauseIcon) return;
+    playPauseIcon.innerHTML = videoEl.paused
+      ? `<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>`
+      : `<path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>`;
+  };
+
+  videoEl.play().catch(() => syncIcon());
+  videoEl.onplay = syncIcon;
+  videoEl.onpause = syncIcon;
+
+  videoEl.ontimeupdate = () => {
+    const dur = videoEl.duration || 0;
+    const cur = videoEl.currentTime || 0;
+    if (dur > 0 && seekBar) {
+      const pct = (cur / dur) * 100;
+      seekBar.value = pct;
+      seekBar.style.background = `linear-gradient(to right, #ffffff ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
+      if (curEl) curEl.textContent = formatTime(cur);
+      if (remEl) remEl.textContent = `-${formatTime(Math.max(0, dur - cur))}`;
+    }
+  };
+
+  videoEl.onerror = () => {
+    const err = videoEl.error;
+    const code = err ? err.code : 0;
+    const reason =
+      code === 1 ? "abortado" :
+      code === 2 ? "erro de rede" :
+      code === 3 ? "codec/decodificação" :
+      code === 4 ? "formato/URL não suportado ou 404" :
+      "desconhecido";
+    const songName = folder?.musicas?.[index]?.url || folder?.musicas?.[index]?.titulo || "";
+    notify(`Erro vídeo (${reason}): ${songName}`);
+    syncIcon();
+  };
+
+  if (seekBar) {
+    seekBar.oninput = () => {
+      const dur = videoEl.duration || 0;
+      if (dur > 0) {
+        videoEl.currentTime = (Number(seekBar.value) / 100) * dur;
+      }
+    };
   }
-  return false;
+
+  videoEl.onended = () => {
+    if (isRepeatOne) {
+      videoEl.currentTime = 0;
+      videoEl.play().catch(() => {});
+    } else if (index + 1 < folder.musicas.length) {
+      nextSong();
+    } else {
+      notify("Fim da lista.");
+      syncIcon();
+    }
+  };
+
+  if (playPauseBtn) {
+    playPauseBtn.onclick = () => {
+      if (videoEl.paused) videoEl.play().catch(() => {});
+      else videoEl.pause();
+    };
+  }
 }
 
 function openSpotifyPlayer(folder, index, options = {}) {
@@ -741,53 +789,35 @@ function openSpotifyPlayer(folder, index, options = {}) {
   const isLast = index + 1 >= folder.musicas.length;
   const sourceLabel = getSourceLabel(song);
   const lyricsText = String(song.letra || "").trim();
-  const cleanB2Name = String(song.url || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
 
-  // Reaproveita o mesmo <video> se já estiver aberto (mantém autoplay no iOS/Safari)
+  // Reaproveita o <video> existente na troca de faixa para manter o autoplay ativo no iOS/Safari
   const existingVideo = $("spNativeVideo");
-  const existingBackdrop = $("spBackdrop");
-  if (nativeVideoUrl && existingVideo && existingBackdrop) {
-    existingBackdrop.classList.remove("is-minimized");
-    const blurBg = existingBackdrop.querySelector(".sp-blur-bg");
-    if (blurBg) blurBg.style.backgroundImage = coverUrl ? `url('${coverUrl}')` : "";
-    const topList = existingBackdrop.querySelector(".sp-top-list");
-    if (topList) topList.textContent = folder.nome;
-    const titleEl = existingBackdrop.querySelector(".sp-title");
-    if (titleEl) titleEl.textContent = song.titulo || `Louvor ${index + 1}`;
-    const subSpan = existingBackdrop.querySelector(".sp-sub-row span:first-child");
-    if (subSpan) subSpan.textContent = folder.nome;
-    const badgeEl = existingBackdrop.querySelector(".sp-badge");
-    if (badgeEl) badgeEl.textContent = sourceLabel;
+  if (nativeVideoUrl && existingVideo && $("spBackdrop")) {
+    const titleEl = document.querySelector(".sp-title");
+    const listEl = document.querySelector(".sp-top-list");
+    const badgeEl = document.querySelector(".sp-badge");
+    const blurBg = document.querySelector(".sp-blur-bg");
     const prevBtn = $("spPrevBtn");
-    if (prevBtn) prevBtn.disabled = isFirst;
     const nextBtn = $("spNextBtn");
+
+    if (titleEl) titleEl.textContent = song.titulo || `Louvor ${index + 1}`;
+    if (listEl) listEl.textContent = folder.nome;
+    if (badgeEl) badgeEl.textContent = sourceLabel;
+    if (blurBg) blurBg.style.backgroundImage = coverUrl ? `url('${coverUrl}')` : "";
+    if (prevBtn) prevBtn.disabled = isFirst;
     if (nextBtn) nextBtn.disabled = isLast;
+
     const seekBar = $("spSeekBar");
     if (seekBar) {
       seekBar.value = 0;
       seekBar.style.background = "rgba(255,255,255,0.22)";
     }
-    const curEl = $("spCurrentTime");
-    if (curEl) curEl.textContent = "0:00";
-    const remEl = $("spRemainingTime");
-    if (remEl) remEl.textContent = "-0:00";
+    if ($("spCurrentTime")) $("spCurrentTime").textContent = "0:00";
+    if ($("spRemainingTime")) $("spRemainingTime").textContent = "-0:00";
 
-    existingVideo.onerror = () => {
-      const code = existingVideo.error?.code || 0;
-      const reason = code === 4 ? "formato/URL não suportado ou 404" : `código ${code}`;
-      if (cleanB2Name) b2UrlCache.delete(cleanB2Name);
-      notify(`Erro vídeo (${reason}): ${cleanB2Name || "link"}`);
-    };
     existingVideo.src = nativeVideoUrl;
     existingVideo.load();
-    existingVideo.play().catch(() => {});
-    existingVideo.onended = () => {
-      if (index + 1 < folder.musicas.length) {
-        nextSong();
-      } else {
-        notify("Fim da lista.");
-      }
-    };
+    attachVideoHandlers(existingVideo, folder, index, $("spPlayPauseIcon"));
     preloadNextB2Url(folder, index);
     return;
   }
@@ -843,6 +873,9 @@ function openSpotifyPlayer(folder, index, options = {}) {
         ` : ""}
 
         <div class="sp-controls">
+          <button type="button" class="sp-ctrl-btn ${isRepeatOne ? "is-active" : ""}" id="spRepeatBtn" title="Repetir este louvor" aria-label="Repetir este louvor" aria-pressed="${isRepeatOne ? "true" : "false"}">
+            ${repeatIconSvg(isRepeatOne)}
+          </button>
           <button type="button" class="sp-ctrl-btn" id="spPrevBtn" ${isFirst ? "disabled" : ""} aria-label="Anterior">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.14v11.72a1 1 0 0 1-1.55.83l-8.5-5.86a1 1 0 0 1 0-1.66l8.5-5.86A1 1 0 0 1 19 6.14zM7 5a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1z"/></svg>
           </button>
@@ -872,69 +905,25 @@ function openSpotifyPlayer(folder, index, options = {}) {
   $("spPrevBtn").onclick = () => prevSong();
   $("spNextBtn").onclick = () => nextSong();
 
+  const repeatBtn = $("spRepeatBtn");
+  if (repeatBtn) {
+    repeatBtn.onclick = () => {
+      isRepeatOne = !isRepeatOne;
+      repeatBtn.classList.toggle("is-active", isRepeatOne);
+      repeatBtn.setAttribute("aria-pressed", isRepeatOne ? "true" : "false");
+      repeatBtn.innerHTML = repeatIconSvg(isRepeatOne);
+      notify(isRepeatOne ? "Repetir louvor: ativado" : "Repetir louvor: desativado");
+    };
+  }
+
   const videoEl = $("spNativeVideo");
   const playPauseBtn = $("spPlayPauseBtn");
   const playPauseIcon = $("spPlayPauseIcon");
 
   if (videoEl) {
-    const seekBar = $("spSeekBar");
-    const curEl = $("spCurrentTime");
-    const remEl = $("spRemainingTime");
-
-    const syncIcon = () => {
-      if (!playPauseIcon) return;
-      playPauseIcon.innerHTML = videoEl.paused
-        ? `<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>`
-        : `<path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>`;
-    };
-
-    videoEl.play().catch(() => syncIcon());
-    videoEl.onplay = syncIcon;
-    videoEl.onpause = syncIcon;
-    videoEl.ontimeupdate = () => {
-      const dur = videoEl.duration || 0;
-      const cur = videoEl.currentTime || 0;
-      if (dur > 0 && seekBar) {
-        const pct = (cur / dur) * 100;
-        seekBar.value = pct;
-        seekBar.style.background = `linear-gradient(to right, #ffffff ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
-        if (curEl) curEl.textContent = formatTime(cur);
-        if (remEl) remEl.textContent = `-${formatTime(Math.max(0, dur - cur))}`;
-      }
-    };
-    videoEl.onerror = () => {
-      const code = videoEl.error?.code || 0;
-      const reason = code === 4 ? "formato/URL não suportado ou 404" : `código ${code}`;
-      if (cleanB2Name) b2UrlCache.delete(cleanB2Name);
-      notify(`Erro vídeo (${reason}): ${cleanB2Name || "link"}`);
-      syncIcon();
-    };
-
-    if (seekBar) {
-      seekBar.oninput = () => {
-        const dur = videoEl.duration || 0;
-        if (dur > 0) {
-          videoEl.currentTime = (Number(seekBar.value) / 100) * dur;
-        }
-      };
-    }
-
-    videoEl.onended = () => {
-      if (index + 1 < folder.musicas.length) {
-        nextSong();
-      } else {
-        notify("Fim da lista.");
-        syncIcon();
-      }
-    };
-
-    playPauseBtn.onclick = () => {
-      if (videoEl.paused) videoEl.play().catch(() => {});
-      else videoEl.pause();
-    };
-
+    attachVideoHandlers(videoEl, folder, index, playPauseIcon);
     preloadNextB2Url(folder, index);
-  } else {
+  } else if (playPauseBtn) {
     playPauseBtn.onclick = () => {
       playAt(folder.id, index);
     };
@@ -972,7 +961,6 @@ function saveLocal() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-// Ler dados.json da nuvem via Cloudflare Worker
 async function lerDoGitHub() {
   const url = `${B2_PROXY_URL.replace(/\/+$/, "")}/dados?_t=${Date.now()}`;
   const res = await fetch(url);
@@ -987,7 +975,6 @@ async function lerDoGitHub() {
   return false;
 }
 
-// Gravar dados.json na nuvem via Cloudflare Worker
 async function saveData() {
   saveLocal();
   saveStatusText = "Salvando na nuvem…";
@@ -1026,13 +1013,22 @@ async function loadData() {
 }
 
 function stopPlayer() {
-  destroySpotifyPlayer();
+  const existingVideo = $("spNativeVideo");
+  if (existingVideo) {
+    try {
+      existingVideo.pause();
+      existingVideo.removeAttribute("src");
+      existingVideo.load();
+    } catch (_) {}
+  }
+  closeSpotifyPlayer();
   playingFolderId = null;
   currentIndex = -1;
   $("miniPlayer").classList.add("hidden");
   $("nowTitle").textContent = "Nenhum louvor";
   $("nowSubtitle").textContent = "Selecione uma música";
   $("miniArt").innerHTML = "♫";
+  render();
 }
 
 function notify(msg) {
@@ -1040,7 +1036,7 @@ function notify(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
 }
 
 function updateStatusUI() {
@@ -1191,7 +1187,7 @@ function promptAddSong(folder) {
       </div>
       <div class="ios-input-row">
         <label for="songUrlInput">Link</label>
-        <input id="songUrlInput" placeholder="arquivo.mp4 (B2), YouTube ou Drive">
+        <input id="songUrlInput" placeholder="arquivo.mp4 (B2/Archive/GitHub), YouTube ou Drive">
       </div>
       <div class="ios-input-row">
         <label for="songCoverInput">Capa</label>
@@ -1210,7 +1206,7 @@ function promptAddSong(folder) {
     const driveId = getDriveId(url);
     const directVideo = isDirectVideoFile(url);
     if (!videoId && !driveId && !directVideo) {
-      notify("Informe um arquivo .mp4 do B2, link do YouTube ou Google Drive.");
+      notify("Informe um link .mp4, arquivo do B2, YouTube ou Google Drive.");
       return;
     }
     const titulo = $("songTitleInput").value.trim() || `Louvor ${folder.musicas.length + 1}`;
@@ -1293,7 +1289,7 @@ function promptEditSong(folder, index) {
       </div>
       <div class="ios-input-row">
         <label for="editSongUrlInput">Link</label>
-        <input id="editSongUrlInput" value="${esc(song.url || "")}" placeholder="arquivo.mp4 (B2), YouTube ou Drive">
+        <input id="editSongUrlInput" value="${esc(song.url || "")}" placeholder="arquivo.mp4 (B2/Archive/GitHub), YouTube ou Drive">
       </div>
       <div class="ios-input-row">
         <label for="editSongCoverInput">Capa</label>
@@ -1312,7 +1308,7 @@ function promptEditSong(folder, index) {
     const driveId = getDriveId(url);
     const directVideo = isDirectVideoFile(url);
     if (!videoId && !driveId && !directVideo) {
-      notify("Informe um arquivo .mp4 do B2, link do YouTube ou Google Drive.");
+      notify("Informe um link .mp4, arquivo do B2, YouTube ou Google Drive.");
       return;
     }
     const titulo = $("editSongTitleInput").value.trim() || `Louvor ${index + 1}`;
@@ -1408,16 +1404,10 @@ function playAt(folderId, index) {
     if (isExternalHttpUrl(song.url)) {
       openSpotifyPlayer(f, index, { nativeVideoUrl: song.url });
     } else {
-      const cleanName = String(song.url || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
-      const cached = b2UrlCache.get(cleanName);
-      if (cached && cached.expiresAt > Date.now()) {
-        openSpotifyPlayer(f, index, { nativeVideoUrl: cached.url });
-      } else {
-        notify("Carregando vídeo do B2…");
-        getB2AuthorizedUrl(song.url)
-          .then(signedUrl => openSpotifyPlayer(f, index, { nativeVideoUrl: signedUrl }))
-          .catch(err => notify(`Erro B2: ${err?.message || "verifique CORS/chaves"}`));
-      }
+      notify("Carregando vídeo do B2…");
+      getB2AuthorizedUrl(song.url)
+        .then(signedUrl => openSpotifyPlayer(f, index, { nativeVideoUrl: signedUrl }))
+        .catch(err => notify(`Erro B2: ${err?.message || "verifique CORS/chaves"}`));
     }
   } else if (driveId) {
     openSpotifyPlayer(f, index, { driveId });
@@ -1672,22 +1662,12 @@ function render() {
 
 /* Eventos fixos */
 $("playBtn").onclick = () => {
-  const videoEl = $("spNativeVideo");
-  if (videoEl) {
-    if (videoEl.paused) videoEl.play().catch(() => {});
-    else videoEl.pause();
-    return;
-  }
   const f = playingFolder();
   if (f && currentIndex >= 0) playAt(f.id, currentIndex);
 };
 $("nextBtn").onclick = nextSong;
-$("stopBtn").onclick = () => {
-  stopPlayer();
-  render();
-};
+$("stopBtn").onclick = stopPlayer;
 $("miniInfoTap").onclick = () => {
-  if (showSpotifyPlayer()) return;
   const f = playingFolder();
   if (f && currentIndex >= 0) {
     playAt(f.id, currentIndex);
