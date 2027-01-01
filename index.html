@@ -571,6 +571,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
         <path d="M5 6.14v11.72a1 1 0 0 0 1.55.83l8.5-5.86a1 1 0 0 0 0-1.66l-8.5-5.86A1 1 0 0 0 5 6.14zM17 5a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1z"/>
       </svg>
     </button>
+    <button type="button" class="mini-btn" id="stopBtn" title="Parar e fechar" aria-label="Parar e fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="8.5" y="8.5" width="7" height="7" rx="1.2" fill="currentColor"/>
+      </svg>
+    </button>
   </div>
 </main>
 
@@ -735,6 +741,7 @@ function openSpotifyPlayer(folder, index, options = {}) {
   const isLast = index + 1 >= folder.musicas.length;
   const sourceLabel = getSourceLabel(song);
   const lyricsText = String(song.letra || "").trim();
+  const cleanB2Name = String(song.url || "").replace(/^b2:\/\//i, "").replace(/^\/+/, "").trim();
 
   // Reaproveita o mesmo <video> se já estiver aberto (mantém autoplay no iOS/Safari)
   const existingVideo = $("spNativeVideo");
@@ -765,6 +772,12 @@ function openSpotifyPlayer(folder, index, options = {}) {
     const remEl = $("spRemainingTime");
     if (remEl) remEl.textContent = "-0:00";
 
+    existingVideo.onerror = () => {
+      const code = existingVideo.error?.code || 0;
+      const reason = code === 4 ? "formato/URL não suportado ou 404" : `código ${code}`;
+      if (cleanB2Name) b2UrlCache.delete(cleanB2Name);
+      notify(`Erro vídeo (${reason}): ${cleanB2Name || "link"}`);
+    };
     existingVideo.src = nativeVideoUrl;
     existingVideo.load();
     existingVideo.play().catch(() => {});
@@ -781,7 +794,7 @@ function openSpotifyPlayer(folder, index, options = {}) {
 
   let mediaHtml = "";
   if (nativeVideoUrl) {
-    mediaHtml = `<video id="spNativeVideo" playsinline webkit-playsinline preload="auto" autoplay src="${esc(nativeVideoUrl)}"></video>`;
+    mediaHtml = `<video id="spNativeVideo" playsinline webkit-playsinline preload="auto" autoplay controls src="${esc(nativeVideoUrl)}"></video>`;
   } else if (driveId) {
     const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
     mediaHtml = `<iframe src="${esc(previewUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>`;
@@ -878,17 +891,12 @@ function openSpotifyPlayer(folder, index, options = {}) {
     videoEl.play().catch(() => syncIcon());
     videoEl.onplay = syncIcon;
     videoEl.onpause = syncIcon;
-
-    videoEl.ontimeupdate = () => {
-      const dur = videoEl.duration || 0;
-      const cur = videoEl.currentTime || 0;
-      if (dur > 0 && seekBar) {
-        const pct = (cur / dur) * 100;
-        seekBar.value = pct;
-        seekBar.style.background = `linear-gradient(to right, #ffffff ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
-        if (curEl) curEl.textContent = formatTime(cur);
-        if (remEl) remEl.textContent = `-${formatTime(Math.max(0, dur - cur))}`;
-      }
+    videoEl.onerror = () => {
+      const code = videoEl.error?.code || 0;
+      const reason = code === 4 ? "formato/URL não suportado ou 404" : `código ${code}`;
+      if (cleanB2Name) b2UrlCache.delete(cleanB2Name);
+      notify(`Erro vídeo (${reason}): ${cleanB2Name || "link"}`);
+      syncIcon();
     };
 
     if (seekBar) {
@@ -1663,6 +1671,10 @@ $("playBtn").onclick = () => {
   if (f && currentIndex >= 0) playAt(f.id, currentIndex);
 };
 $("nextBtn").onclick = nextSong;
+$("stopBtn").onclick = () => {
+  stopPlayer();
+  render();
+};
 $("miniInfoTap").onclick = () => {
   if (showSpotifyPlayer()) return;
   const f = playingFolder();
